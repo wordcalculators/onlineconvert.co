@@ -1,0 +1,16 @@
+{
+    "name": "OnlineConvert - Free File Converter & Online Tools",
+    "short_name": "OnlineConvert",
+    "description": "Free online file converter tools with 100% browser-based processing. No installation or registration required.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#6366f1",
+    "icons": [
+        {
+            "src": "favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

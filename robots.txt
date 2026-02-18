@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /Backup/
+Disallow: /Backup-2/
+Sitemap: https://onlineconvert.co/sitemap.xml

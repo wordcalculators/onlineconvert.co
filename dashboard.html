@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - OnlineConvert</title>
+    <meta name="description" content="Access all OnlineConvert tools from your dashboard. Convert images, documents, and web files with our comprehensive suite of conversion tools.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="tools-database.js"></script>
+    <style>
+        :root {
+            --primary-color: #2d6cdf;
+            --primary-hover: #1f5ac3;
+            --secondary-color: #566074;
+            --success-color: #12b079;
+            --warning-color: #e28a26;
+            --danger-color: #e34d4d;
+            --info-color: #7b63d4;
+            --bg-color: #ffffff;
+            --bg-light: #f5f7fb;
+            --bg-dark: #1f2a3a;
+            --border-color: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-light: #5f6b7a;
+            --text-white: #ffffff;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .app-shell.hidden {
+            display: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .gatekeeper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 20% 20%, rgba(45,108,223,0.05), transparent 30%),
+                        radial-gradient(circle at 80% 0%, rgba(139,99,212,0.06), transparent 35%),
+                        var(--bg-light);
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--bg-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            position: relative;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: opacity 0.2s;
+            gap: 0.35rem;
+        }
+
+        .navbar-brand:hover {
+            opacity: 0.8;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            color: var(--primary-color);
+        }
+
+        .logo-orbit {
+            transform-origin: 15px 15px;
+            animation: logoOrbit 2.6s linear infinite;
+        }
+
+        .logo-orbit-dot {
+            fill: currentColor;
+            stroke: none;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-bar {
+            position: relative;
+            width: 300px;
+        }
+
+        .nav-search-hidden {
+            display: none;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 110%;
+            left: 0;
+            right: 0;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            max-height: 320px;
+            overflow-y: auto;
+            z-index: 20;
+        }
+
+        .search-results.hidden {
+            display: none;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.65rem 0.85rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .search-result-item:hover {
+            background: var(--bg-light);
+        }
+
+        .search-result-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .search-result-meta {
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            background: var(--bg-light);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--bg-color);
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .tool-search {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .tool-search-top {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .ticker {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius);
+            background: linear-gradient(90deg, rgba(45,108,223,0.12), rgba(123,99,212,0.12));
+            border: 1px solid var(--border-color);
+        }
+
+        .ticker-track {
+            display: inline-block;
+            padding: 0.65rem 1rem;
+            white-space: nowrap;
+            animation: tickerMove 16s linear infinite;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        @keyframes tickerMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .tool-search-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-bar.main-search {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .pill-btn {
+            border: 1px solid var(--border-color);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            padding: 0.55rem 0.9rem;
+            border-radius: var(--radius);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pill-btn.secondary {
+            font-weight: 600;
+        }
+
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .category-pill {
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 0.75rem;
+            border-radius: 999px;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .category-pill.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .notification-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--danger-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 5px;
+            border-radius: 10px;
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .user-avatar:hover {
+            opacity: 0.9;
+        }
+
+        .user-panel {
+            position: absolute;
+            top: 115%;
+            right: 0;
+            width: 260px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 1rem;
+            z-index: 30;
+        }
+
+        .user-panel.hidden {
+            display: none;
+        }
+
+        .user-panel .user-name {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .user-panel .user-email {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .user-panel-actions a,
+        .user-panel-actions button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 0.75rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--text-dark);
+            border: none;
+            background: var(--bg-light);
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-bottom: 0.4rem;
+        }
+
+        .user-panel-actions a:hover,
+        .user-panel-actions button:hover {
+            background: rgba(45,108,223,0.12);
+        }
+
+        .notification-panel {
+            position: absolute;
+            top: 115%;
+            right: 3.5rem;
+            width: 320px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 30;
+            padding: 0.75rem;
+        }
+
+        .notification-panel.hidden {
+            display: none;
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 0.25rem 0.25rem 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .notification-list {
+            max-height: 320px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            padding: 0.65rem 0.75rem;
+            border-radius: var(--radius);
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+        }
+
+        .notification-item .icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .notification-item .content {
+            flex: 1;
+        }
+
+        .notification-item .title {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .notification-item .meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .view-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.5rem;
+            border-radius: var(--radius);
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+        }
+
+        .view-toggle button {
+            border: none;
+            background: transparent;
+            padding: 0.35rem 0.6rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .view-toggle button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-color);
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: var(--radius);
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .sidebar-link.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            margin-right: 0.75rem;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 1.5rem 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-subtitle {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: var(--radius);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-action-card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .quick-action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .quick-action-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .quick-action-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-action-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 2rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .category-title i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .view-all-btn {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: opacity 0.2s;
+        }
+
+        .view-all-btn:hover {
+            opacity: 0.8;
+        }
+
+        .view-all-btn i {
+            margin-left: 0.5rem;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: var(--bg-color);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-dark);
+            display: block;
+        }
+
+        body.view-simple .tool-card {
+            padding: 1.1rem 1.25rem;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        body.view-simple .tool-header {
+            margin-bottom: 0.6rem;
+        }
+
+        .tool-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.85rem;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .tool-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .tool-category {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .tool-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        body.view-simple .tool-description {
+            display: none;
+        }
+
+        .tool-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tool-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .favorite-btn {
+            border: none;
+            background: var(--bg-light);
+            color: var(--text-light);
+            padding: 0.4rem 0.55rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .favorite-btn:hover {
+            background: rgba(45,108,223,0.12);
+            color: var(--primary-color);
+        }
+
+        .favorite-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tool-badge {
+            background: var(--bg-light);
+            color: var(--text-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .tool-badge.popular {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .tool-badge.new {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .tool-arrow {
+            color: var(--primary-color);
+            transition: transform 0.2s;
+        }
+
+        .tool-card:hover .tool-arrow {
+            transform: translateX(4px);
+        }
+
+        /* Recent Activity */
+        .recent-section {
+            background: var(--bg-color);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .recent-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .recent-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .recent-title i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .recent-list {
+            list-style: none;
+        }
+
+        .recent-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item:hover {
+            background: var(--bg-light);
+            margin: 0 -1rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .recent-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.85rem;
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .recent-info {
+            flex: 1;
+        }
+
+        .recent-name {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .recent-time {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 200px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 1rem;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                gap: 0.5rem;
+            }
+            
+            .sidebar-item {
+                flex-shrink: 0;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes logoOrbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Theme: Dark Mode Overrides */
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --bg-light: #111827;
+            --text-dark: #e5e7eb;
+            --text-light: #9ca3af;
+            --border-color: #1f2937;
+            --shadow: 0 1px 3px rgba(0,0,0,0.45);
+            --shadow-lg: 0 18px 35px rgba(0,0,0,0.35);
+        }
+
+        body.dark-mode .navbar,
+        body.dark-mode .sidebar,
+        body.dark-mode .tool-card,
+        body.dark-mode .quick-action-card,
+        body.dark-mode .recent-section,
+        body.dark-mode .tool-search {
+            background: var(--bg-light);
+            border-color: var(--border-color);
+        }
+
+        body.dark-mode .welcome-section {
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-dark);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="gatekeeper" class="gatekeeper">Checking access…</div>
+    <div id="appShell" class="app-shell hidden">
+    <!-- Navigation -->
+        <!-- Navbar loaded dynamically via navbar-loader.js -->
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link active">
+                        <i class="fas fa-home"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-history"></i>
+                        Recent
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-heart"></i>
+                        Favorites
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-bookmark"></i>
+                        Bookmarks
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-divider"></div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-image"></i>
+                        Image Tools
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-file-alt"></i>
+                        Document Tools
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-globe"></i>
+                        Web Tools
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-qrcode"></i>
+                        QR & Other
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-divider"></div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1 class="welcome-title" id="welcomeTitle">Welcome back</h1>
+                    <p class="welcome-subtitle" id="welcomeSubtitle">Convert files quickly with our comprehensive suite of tools</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="statTools">—</div>
+                            <div class="stat-label">Total Tools</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="statRecents">—</div>
+                            <div class="stat-label">Recently Used</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="statFavorites">—</div>
+                            <div class="stat-label">Favorites</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="statPlan">Free</div>
+                            <div class="stat-label">Account</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search & Filters -->
+            <section class="tool-search">
+                <div class="tool-search-top">
+                    <div class="ticker">
+                        <div class="ticker-track" id="tickerText">New tools added: try our latest converters and editors today • Faster processing • Bookmark favorites for quick access</div>
+                    </div>
+                    <div class="tool-search-row">
+                        <div class="search-bar main-search">
+                            <input type="text" placeholder="Search any tool..." id="globalSearch" aria-label="Search tools">
+                            <i class="fas fa-search"></i>
+                            <div class="search-results hidden" id="searchResults"></div>
+                        </div>
+                        <div class="control-group">
+                            <button class="pill-btn active" id="viewPro">Pro</button>
+                            <button class="pill-btn secondary" id="darkModeToggle"><i class="fas fa-moon"></i> Dark</button>
+                        </div>
+                    </div>
+                    <div class="category-pills" id="categoryPills"></div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions" id="quickActions">
+            </section>
+
+            <!-- Favorites -->
+            <section class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title">
+                        <i class="fas fa-heart"></i>
+                        Favorites
+                    </h2>
+                    <a href="#" class="view-all-btn" id="clearFavoritesBtn">
+                        Clear
+                        <i class="fas fa-arrow-rotate-left"></i>
+                    </a>
+                </div>
+                <div class="tools-grid" id="favoritesGrid">
+                    <!-- Favorites populated dynamically -->
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="recent-section">
+                <div class="recent-header">
+                    <h3 class="recent-title">
+                        <i class="fas fa-clock"></i>
+                        Recent Activity
+                    </h3>
+                    <a href="#" class="view-all-btn" id="clearRecentBtn">Clear</a>
+                </div>
+                <ul class="recent-list" id="recentList">
+                    <!-- Recent items populated dynamically -->
+                </ul>
+            </section>
+
+            <!-- Image Tools Section -->
+            <section class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title">
+                        <i class="fas fa-image"></i>
+                        Image Tools
+                    </h2>
+                    <a href="#" class="view-all-btn">
+                        View All
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="tools-grid" id="imageTools">
+                    <!-- Tools will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Document Tools Section -->
+            <section class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title">
+                        <i class="fas fa-file-alt"></i>
+                        Document Tools
+                    </h2>
+                    <a href="#" class="view-all-btn">
+                        View All
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="tools-grid" id="documentTools">
+                    <!-- Tools will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Web Tools Section -->
+            <section class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title">
+                        <i class="fas fa-globe"></i>
+                        Web Development Tools
+                    </h2>
+                    <a href="#" class="view-all-btn">
+                        View All
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="tools-grid" id="webTools">
+                    <!-- Tools will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Other Tools Section -->
+            <section class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title">
+                        <i class="fas fa-tools"></i>
+                        Other Tools
+                    </h2>
+                    <a href="#" class="view-all-btn">
+                        View All
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="tools-grid" id="otherTools">
+                    <!-- Tools will be populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+    </div>
+
+    <script>
+        // ===== FIREBASE CONFIG =====
+        const firebaseConfig = {
+            apiKey: "AIzaSyC3onn72USjuTNWiXbPuDkywZgPguMPjwI",
+            authDomain: "onlineconvertco.firebaseapp.com",
+            databaseURL: "https://onlineconvertco-default-rtdb.firebaseio.com",
+            projectId: "onlineconvertco",
+            storageBucket: "onlineconvertco.firebasestorage.app",
+            messagingSenderId: "396734427157",
+            appId: "1:396734427157:web:5a735fcf652b35a3985e1c",
+            measurementId: "G-5K1B11SCW4"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+
+        // ===== STATE =====
+        const FAVORITES_KEY = 'oc_favorites';
+        const RECENTS_KEY = 'oc_recents';
+        const MAX_RECENTS = 8;
+        const NOTIFICATIONS_KEY = 'oc_notifications';
+        const THEME_KEY = 'oc_theme';
+
+        const defaultNotifications = [
+            { id: 'welcome', title: 'Welcome back!', body: 'Explore new tools and pin favorites for quick access.', type: 'info', ts: Date.now() - 1000 * 60 * 5 },
+            { id: 'security', title: 'Security tip', body: 'Enable email verification to keep your account safe.', type: 'warning', ts: Date.now() - 1000 * 60 * 60 },
+            { id: 'new-tools', title: 'New tools added', body: 'Try the latest converters in the Web and Document categories.', type: 'success', ts: Date.now() - 1000 * 60 * 90 }
+        ];
+
+        const state = {
+            tools: Array.isArray(TOOLS_DATABASE) ? TOOLS_DATABASE : [],
+            favorites: loadStorage(FAVORITES_KEY),
+            recents: loadStorage(RECENTS_KEY),
+            notifications: loadNotifications(),
+            user: null,
+            theme: loadTheme()
+        };
+
+        let activeCategoryFilter = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            guardAccess();
+            bindClearButtons();
+            setupGlobalDismiss();
+            applyTheme();
+        });
+
+        // ===== AUTH GUARD =====
+        function guardAccess() {
+            auth.onAuthStateChanged((user) => {
+                if (!user) {
+                    window.location.href = 'signin.html?redirect=dashboard';
+                    return;
+                }
+
+                if (!user.emailVerified) {
+                    window.location.href = 'signin.html?verify=true';
+                    return;
+                }
+
+                state.user = user;
+                document.getElementById('gatekeeper').classList.add('hidden');
+                document.getElementById('appShell').classList.remove('hidden');
+                hydrateUI();
+            });
+        }
+
+        // ===== UI HYDRATION =====
+        function hydrateUI() {
+            renderWelcome();
+            renderStats();
+            renderQuickActions();
+            renderCategories();
+            renderFavorites();
+            renderRecents();
+            renderCategoryPills();
+            setupSearch();
+            setupSidebar();
+            renderNotifications();
+            setupNotifications();
+            setupUserPanel();
+            setupThemeToggle();
+        }
+
+        function renderWelcome() {
+            const name = state.user?.displayName || state.user?.email || 'OnlineConvert user';
+            document.getElementById('welcomeTitle').textContent = `Welcome back, ${name}`;
+            document.getElementById('welcomeSubtitle').textContent = 'Search, favorite, and reopen your tools in one place.';
+        }
+
+        function renderStats() {
+            document.getElementById('statTools').textContent = state.tools.length;
+            document.getElementById('statFavorites').textContent = state.favorites.length;
+            document.getElementById('statRecents').textContent = state.recents.length;
+            document.getElementById('statPlan').textContent = 'Free';
+        }
+
+        function renderQuickActions() {
+            const container = document.getElementById('quickActions');
+            container.innerHTML = '';
+
+            const spotlight = state.tools.slice(0, 4);
+            spotlight.forEach(tool => {
+                const card = document.createElement('a');
+                card.href = tool.url;
+                card.className = 'quick-action-card';
+                card.onclick = (e) => {
+                    e.preventDefault();
+                    openTool(tool);
+                };
+
+                card.innerHTML = `
+                    <div class="quick-action-icon" style="background: ${pickCategoryColor(tool.category)};">
+                        ${getToolIcon(tool)}
+                    </div>
+                    <div class="quick-action-title">${tool.name}</div>
+                    <div class="quick-action-desc">${tool.description}</div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function renderCategories(filteredTools = null) {
+            const base = filteredTools || state.tools;
+            const scoped = activeCategoryFilter ? base.filter(t => (t.category || '').toLowerCase() === activeCategoryFilter) : base;
+            const grouped = groupTools(scoped);
+            const targets = {
+                'Image Tools': 'imageTools',
+                'Document Tools': 'documentTools',
+                'Web Tools': 'webTools',
+                'QR & Other': 'otherTools',
+                'Other Tools': 'otherTools'
+            };
+
+            Object.keys(targets).forEach(cat => {
+                const container = document.getElementById(targets[cat]);
+                if (!container) return;
+                container.innerHTML = '';
+
+                const tools = grouped[cat] || [];
+                tools.forEach(tool => container.appendChild(createToolCard(tool)));
+            });
+        }
+
+        function renderCategoryPills() {
+            const pillWrap = document.getElementById('categoryPills');
+            if (!pillWrap) return;
+            pillWrap.innerHTML = '';
+
+            const categories = Array.from(new Set(state.tools.map(t => t.category || 'Other Tools')));
+            const allBtn = document.createElement('button');
+            allBtn.className = `category-pill ${activeCategoryFilter ? '' : 'active'}`;
+            allBtn.textContent = 'All Tools';
+            allBtn.addEventListener('click', () => {
+                activeCategoryFilter = null;
+                renderCategories();
+                renderCategoryPills();
+            });
+            pillWrap.appendChild(allBtn);
+
+            categories.forEach(cat => {
+                const key = (cat || '').toLowerCase();
+                const btn = document.createElement('button');
+                btn.className = `category-pill ${activeCategoryFilter === key ? 'active' : ''}`;
+                btn.textContent = cat;
+                btn.addEventListener('click', () => {
+                    activeCategoryFilter = key;
+                    renderCategories();
+                    renderCategoryPills();
+                });
+                pillWrap.appendChild(btn);
+            });
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById('favoritesGrid');
+            container.innerHTML = '';
+
+            const favorites = state.tools.filter(t => state.favorites.includes(t.url));
+            if (!favorites.length) {
+                container.innerHTML = '<div style="color: var(--text-light);">No favorites yet. Tap the heart on any tool to pin it here.</div>';
+                return;
+            }
+
+            favorites.forEach(tool => container.appendChild(createToolCard(tool, true)));
+        }
+
+        function renderRecents() {
+            const list = document.getElementById('recentList');
+            list.innerHTML = '';
+
+            if (!state.recents.length) {
+                list.innerHTML = '<li class="recent-item" style="color: var(--text-light);">No recent activity yet.</li>';
+                return;
+            }
+
+            state.recents.slice(0, MAX_RECENTS).forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'recent-item';
+                li.innerHTML = `
+                    <div class="recent-icon" style="background: ${pickCategoryColor(item.category)};">
+                        ${item.icon || getToolIcon(item)}
+                    </div>
+                    <div class="recent-info">
+                        <div class="recent-name">${item.name}</div>
+                        <div class="recent-time">${timeAgo(item.ts)}</div>
+                    </div>
+                `;
+                li.addEventListener('click', () => {
+                    const tool = state.tools.find(t => t.url === item.url);
+                    if (tool) openTool(tool);
+                });
+                list.appendChild(li);
+            });
+        }
+
+        // ===== INTERACTIONS =====
+        function setupSearch() {
+            const searchInput = document.getElementById('globalSearch');
+            const resultList = document.getElementById('searchResults');
+            if (!searchInput || !resultList) return;
+
+            const renderMatches = (term) => {
+                const value = term.trim().toLowerCase();
+                if (!value) {
+                    resultList.innerHTML = '';
+                    resultList.classList.add('hidden');
+                    renderCategories();
+                    return;
+                }
+
+                const filtered = state.tools.filter(tool =>
+                    tool.name.toLowerCase().includes(value) ||
+                    tool.description.toLowerCase().includes(value) ||
+                    (tool.category || '').toLowerCase().includes(value)
+                ).slice(0, 8);
+
+                renderCategories(filtered);
+                resultList.innerHTML = '';
+                resultList.classList.toggle('hidden', !filtered.length);
+
+                filtered.forEach(tool => {
+                    const item = document.createElement('div');
+                    item.className = 'search-result-item';
+                    item.innerHTML = `
+                        <div class="recent-icon" style="width: 28px; height: 28px; margin-right: 0; background:${pickCategoryColor(tool.category)};">
+                            ${getToolIcon(tool)}
+                        </div>
+                        <div>
+                            <div class="search-result-name">${tool.name}</div>
+                            <div class="search-result-meta">${tool.category || ''}</div>
+                        </div>
+                    `;
+                    item.addEventListener('click', () => openTool(tool));
+                    resultList.appendChild(item);
+                });
+            };
+
+            searchInput.addEventListener('input', (e) => renderMatches(e.target.value));
+            searchInput.addEventListener('focus', (e) => renderMatches(e.target.value));
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const first = resultList.querySelector('.search-result-item');
+                    if (first) first.click();
+                }
+            });
+        }
+
+        function setupSidebar() {
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+
+                    const text = e.currentTarget.textContent.trim();
+                    const targets = {
+                        'Dashboard': 'welcomeTitle',
+                        'Recent': 'recentList',
+                        'Favorites': 'favoritesGrid',
+                        'Bookmarks': 'favoritesGrid',
+                        'Image Tools': 'imageTools',
+                        'Document Tools': 'documentTools',
+                        'Web Tools': 'webTools',
+                        'QR & Other': 'otherTools'
+                    };
+
+                    if (text === 'Logout') {
+                        handleLogout();
+                        return;
+                    }
+
+                    const targetId = targets[text];
+                    if (targetId) {
+                        const el = document.getElementById(targetId);
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+
+        function setupUserPanel() {
+            const toggle = document.getElementById('userMenuToggle');
+            const panel = document.getElementById('userPanel');
+            if (!toggle || !panel) return;
+
+            const nameEl = document.getElementById('panelName');
+            const emailEl = document.getElementById('panelEmail');
+            nameEl.textContent = state.user?.displayName || 'User';
+            emailEl.textContent = state.user?.email || '';
+
+            toggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                panel.classList.toggle('hidden');
+                document.getElementById('notificationPanel')?.classList.add('hidden');
+            });
+
+            document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleLogout();
+            });
+
+            document.getElementById('manageAccount')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                showNotification('Account settings coming soon.', 'info');
+            });
+
+            document.getElementById('goDashboard')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        function setupThemeToggle() {
+            const toggle = document.getElementById('darkModeToggle');
+            if (!toggle) return;
+            toggle.addEventListener('click', () => {
+                state.theme = state.theme === 'dark' ? 'light' : 'dark';
+                saveTheme();
+                applyTheme();
+            });
+            updateThemeButton();
+        }
+
+        function applyTheme() {
+            if (state.theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const toggle = document.getElementById('darkModeToggle');
+            if (!toggle) return;
+            const isDark = state.theme === 'dark';
+            toggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+            toggle.classList.toggle('active', isDark);
+        }
+
+        function setupGlobalDismiss() {
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#notificationPanel') && !e.target.closest('#notificationToggle')) {
+                    document.getElementById('notificationPanel')?.classList.add('hidden');
+                }
+
+                if (!e.target.closest('#userPanel') && !e.target.closest('#userMenuToggle')) {
+                    document.getElementById('userPanel')?.classList.add('hidden');
+                }
+
+                if (!e.target.closest('.search-bar')) {
+                    document.getElementById('searchResults')?.classList.add('hidden');
+                }
+            });
+        }
+
+        function renderNotifications() {
+            const list = document.getElementById('notificationList');
+            if (!list) return;
+            list.innerHTML = '';
+
+            if (!state.notifications.length) {
+                list.innerHTML = '<div style="color: var(--text-light); padding: 0.5rem 0.25rem;">No notifications right now.</div>';
+                updateNotificationBadge();
+                return;
+            }
+
+            state.notifications.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'notification-item';
+                const tone = item.type === 'success' ? '#12b079' : item.type === 'warning' ? '#e28a26' : '#2d6cdf';
+                row.innerHTML = `
+                    <div class="icon" style="background:${tone};">
+                        <i class="fas ${item.type === 'success' ? 'fa-check' : item.type === 'warning' ? 'fa-exclamation' : 'fa-bell'}"></i>
+                    </div>
+                    <div class="content">
+                        <div class="title">${item.title}</div>
+                        <div class="meta">${item.body}</div>
+                        <div class="meta">${timeAgo(item.ts)}</div>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+
+            updateNotificationBadge();
+        }
+
+        function setupNotifications() {
+            const toggle = document.getElementById('notificationToggle');
+            const panel = document.getElementById('notificationPanel');
+            const markAll = document.getElementById('markAllRead');
+            if (!toggle || !panel) return;
+
+            toggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                panel.classList.toggle('hidden');
+                document.getElementById('userPanel')?.classList.add('hidden');
+            });
+
+            markAll?.addEventListener('click', () => {
+                state.notifications = [];
+                saveStorage(NOTIFICATIONS_KEY, state.notifications);
+                renderNotifications();
+                panel.classList.add('hidden');
+            });
+        }
+
+        function updateNotificationBadge() {
+            const badge = document.getElementById('notificationBadge');
+            if (!badge) return;
+            const count = state.notifications.length;
+            badge.textContent = count;
+            badge.style.display = count ? 'inline-flex' : 'none';
+        }
+
+        function bindClearButtons() {
+            const clearFav = document.getElementById('clearFavoritesBtn');
+            const clearRecent = document.getElementById('clearRecentBtn');
+            if (clearFav) {
+                clearFav.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    state.favorites = [];
+                    saveStorage(FAVORITES_KEY, state.favorites);
+                    renderFavorites();
+                    renderCategories();
+                    renderStats();
+                });
+            }
+            if (clearRecent) {
+                clearRecent.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    state.recents = [];
+                    saveStorage(RECENTS_KEY, state.recents);
+                    renderRecents();
+                    renderStats();
+                });
+            }
+        }
+
+        // ===== HELPERS =====
+        function groupTools(tools) {
+            return tools.reduce((acc, tool) => {
+                const cat = tool.category || 'Other Tools';
+                acc[cat] = acc[cat] || [];
+                acc[cat].push(tool);
+                return acc;
+            }, {});
+        }
+
+        function createToolCard(tool, isFavoriteContext = false) {
+            const card = document.createElement('a');
+            card.href = tool.url;
+            card.className = 'tool-card';
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                openTool(tool);
+            });
+
+            const favoriteActive = state.favorites.includes(tool.url);
+
+            card.innerHTML = `
+                <div class="tool-header">
+                    <div class="tool-icon" style="background: ${pickCategoryColor(tool.category)};">
+                        ${getToolIcon(tool)}
+                    </div>
+                    <div class="tool-info">
+                        <h3>${tool.name}</h3>
+                        <span class="tool-category">${tool.category || 'Tool'}</span>
+                    </div>
+                </div>
+                <p class="tool-description">${tool.description}</p>
+                <div class="tool-footer">
+                    <div class="tool-badge">Free</div>
+                    <div class="tool-actions">
+                        <button class="favorite-btn ${favoriteActive ? 'active' : ''}" aria-label="Toggle favorite">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <i class="fas fa-arrow-right tool-arrow"></i>
+                    </div>
+                </div>
+            `;
+
+            const favBtn = card.querySelector('.favorite-btn');
+            favBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleFavorite(tool);
+                favBtn.classList.toggle('active');
+            });
+
+            return card;
+        }
+
+        function toggleFavorite(tool) {
+            if (state.favorites.includes(tool.url)) {
+                state.favorites = state.favorites.filter(url => url !== tool.url);
+            } else {
+                state.favorites.push(tool.url);
+            }
+            saveStorage(FAVORITES_KEY, state.favorites);
+            renderFavorites();
+            renderCategories();
+            renderStats();
+        }
+
+        function openTool(tool) {
+            addRecent(tool);
+            showNotification(`Opening ${tool.name}...`, 'info');
+            setTimeout(() => {
+                window.location.href = tool.url;
+            }, 200);
+        }
+
+        function addRecent(tool) {
+            const existing = state.recents.filter(item => item.url !== tool.url);
+            const entry = { name: tool.name, url: tool.url, category: tool.category, icon: getToolIcon(tool), ts: Date.now() };
+            state.recents = [entry, ...existing].slice(0, MAX_RECENTS);
+            saveStorage(RECENTS_KEY, state.recents);
+            renderRecents();
+            renderStats();
+        }
+
+        function handleLogout() {
+            auth.signOut()
+                .then(() => {
+                    showNotification('Signed out successfully', 'success');
+                    setTimeout(() => window.location.href = 'signin.html', 400);
+                })
+                .catch(() => showNotification('Could not sign out right now', 'error'));
+        }
+
+        function pickCategoryColor(category) {
+            if (!category) return 'var(--primary-color)';
+            const key = category.toLowerCase();
+            if (key.includes('image')) return '#2d6cdf';
+            if (key.includes('document')) return '#12b079';
+            if (key.includes('web')) return '#e28a26';
+            return '#7b63d4';
+        }
+
+        function getToolIcon(tool) {
+            const key = (tool.iconKey || tool.name || '').toLowerCase();
+            const category = (tool.category || '').toLowerCase();
+
+            const icons = {
+                image: '<i class="fas fa-image"></i>',
+                convert: '<i class="fas fa-shuffle"></i>',
+                compress: '<i class="fas fa-compress"></i>',
+                resize: '<i class="fas fa-expand"></i>',
+                crop: '<i class="fas fa-crop"></i>',
+                rotate: '<i class="fas fa-rotate"></i>',
+                pdf: '<i class="fas fa-file-pdf"></i>',
+                text: '<i class="fas fa-font"></i>',
+                code: '<i class="fas fa-code"></i>',
+                json: '<i class="fas fa-code-branch"></i>',
+                csv: '<i class="fas fa-table"></i>',
+                markdown: '<i class="fas fa-markdown"></i>',
+                qr: '<i class="fas fa-qrcode"></i>',
+                web: '<i class="fas fa-globe"></i>',
+                security: '<i class="fas fa-shield-alt"></i>',
+                favorite: '<i class="fas fa-heart"></i>',
+                default: '<i class="fas fa-wand-magic-sparkles"></i>'
+            };
+
+            if (key.includes('png') || key.includes('jpg') || category.includes('image')) return icons.image;
+            if (key.includes('compress')) return icons.compress;
+            if (key.includes('resize') || key.includes('scale')) return icons.resize;
+            if (key.includes('crop')) return icons.crop;
+            if (key.includes('rotate')) return icons.rotate;
+            if (key.includes('pdf')) return icons.pdf;
+            if (key.includes('text') || key.includes('formatter')) return icons.text;
+            if (key.includes('markdown')) return icons.markdown;
+            if (key.includes('json')) return icons.json;
+            if (key.includes('csv')) return icons.csv;
+            if (key.includes('qr')) return icons.qr;
+            if (category.includes('web')) return icons.web;
+            return icons.default;
+        }
+
+        function loadStorage(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function loadNotifications() {
+            const stored = loadStorage(NOTIFICATIONS_KEY);
+            if (Array.isArray(stored) && stored.length) return stored;
+            return defaultNotifications;
+        }
+
+        function loadTheme() {
+            const stored = localStorage.getItem(THEME_KEY);
+            return stored === 'dark' ? 'dark' : 'light';
+        }
+
+        function saveTheme() {
+            localStorage.setItem(THEME_KEY, state.theme);
+        }
+
+        function saveStorage(key, value) {
+            localStorage.setItem(key, JSON.stringify(value));
+        }
+
+        function timeAgo(timestamp) {
+            const diff = Date.now() - timestamp;
+            const minutes = Math.floor(diff / 60000);
+            if (minutes < 1) return 'Just now';
+            if (minutes < 60) return `${minutes} min ago`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours} hr ago`;
+            const days = Math.floor(hours / 24);
+            return `${days} day${days > 1 ? 's' : ''} ago`;
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success-color)' : type === 'error' ? 'var(--danger-color)' : 'var(--info-color)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: var(--radius);
+                box-shadow: var(--shadow-lg);
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 280);
+            }, 2600);
+        }
+
+        // Inject keyframe helpers once
+        (function addKeyframes() {
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+                @keyframes slideOutRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+            `;
+            document.head.appendChild(style);
+        })();
+    </script>
+    
+        <script src="/scroll-to-top.js"></script>
+</body>
+</html>
+
+
+

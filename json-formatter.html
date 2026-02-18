@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- META TAGS SECTION -->
+    <meta charset="UTF-8">
+    <!-- Primary Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <!-- Standard Browser Favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <!-- Android / PWA -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+    <link rel="manifest" href="/manifest.json">
+    <!-- Apple Touch Icons (iOS) -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <!-- Microsoft / Windows Tiles -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#ffffff">
+    <meta name="google-site-verification" content="wsLXQsarkuwjsb6Oenu1DtbAC6l6qsUKHcC1jm-4bFE" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free JSON Formatter & Validator - Beautify, Minify, View JSON Online</title>
+    <meta name="description" content="Format, validate, beautify, and minify JSON online for free. Paste or upload JSON, sort keys, view as collapsible tree, copy or download. 100% browser-based, no data leaves your device.">
+    <meta name="keywords" content="JSON formatter, JSON validator, JSON viewer, beautify JSON, minify JSON, sort JSON keys, online JSON tool">
+    <meta name="author" content="OnlineConvert">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://onlineconvert.co/json-formatter.html">
+    <meta property="og:title" content="Free JSON Formatter & Validator - Beautify, Minify, View JSON Online">
+    <meta property="og:description" content="Format, validate, beautify, and minify JSON online. Paste or upload JSON, view as a collapsible tree, copy or download. 100% browser-based.">
+    <meta property="og:image" content="https://onlineconvert.co/favicon.svg">
+    <meta property="og:url" content="https://onlineconvert.co/json-formatter.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free JSON Formatter & Validator - Beautify, Minify, View JSON Online">
+    <meta name="twitter:description" content="Format, validate, beautify, and minify JSON online. Paste or upload JSON, view as a collapsible tree, copy or download. 100% browser-based.">
+    <meta name="twitter:image" content="https://onlineconvert.co/favicon.svg">
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "JSON Formatter & Validator",
+        "description": "Format, validate, beautify, and minify JSON online. Paste or upload JSON, sort keys, and view as a collapsible tree.",
+        "url": "https://onlineconvert.co/json-formatter.html",
+        "applicationCategory": "DeveloperTool",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Beautify and minify JSON",
+            "Validate with error position",
+            "Sort keys recursively",
+            "Collapsible tree viewer",
+            "100% browser-based"
+        ],
+        "author": {
+            "@type": "Organization",
+            "name": "OnlineConvert"
+        }
+    }
+    </script>
+
+    <!-- FAVICON SECTION -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- STYLESHEETS SECTION -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Minimal inline styles to support syntax highlighting and tree viewer -->
+    <style>
+        .json-tool { display: flex; flex-direction: column; gap: 1.5rem; max-width: 100%; }
+        .panel { background: var(--background-alt); border: 1px solid var(--border-color); border-radius: 16px; padding: 0; display: flex; flex-direction: column; height: 650px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); transition: all 0.3s ease; }
+        .panel:hover { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .panel-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-color); flex-shrink: 0; background: linear-gradient(to bottom, var(--background-alt), var(--background)); border-radius: 16px 16px 0 0; }
+        .panel-actions { display: flex; flex-wrap: wrap; gap: .625rem; align-items: center; }
+        .panel-body { padding: 0; flex: 1; overflow: hidden; display: flex; flex-direction: column; background: var(--background); border-radius: 0 0 16px 16px; }
+        .editor { width: 100%; height: 100%; min-height: 500px; resize: none; border: none; padding: 1.25rem; font-family: 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 14px; line-height: 1.6; background: transparent; color: var(--text-color); overflow: auto; }
+        .editor:focus { outline: none; }
+        .drop-zone { border-top: 1px dashed var(--border-color); padding: 1rem 1.25rem; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: .625rem; flex-shrink: 0; background: var(--background-alt); transition: all 0.2s; }
+        .drop-zone:hover { background: var(--background); color: var(--primary-color); }
+        .drop-zone.drag-over { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+        .status { font-size: 13px; color: var(--text-muted); font-weight: 500; padding: .375rem .75rem; border-radius: 6px; background: var(--background); }
+        .status.valid { color: #16a34a; background: rgba(22, 163, 74, 0.1); }
+        .status.error { color: #dc2626; background: rgba(220, 38, 38, 0.1); }
+        .output-tabs { display: flex; gap: .5rem; }
+        .tab { padding: .625rem 1rem; border: 1px solid var(--border-color); border-radius: 10px; background: var(--background); cursor: pointer; transition: all 0.2s; font-weight: 500; font-size: 14px; }
+        .tab:hover { background: var(--background-alt); transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        .tab.active { background: var(--primary-color); color: #fff; border-color: var(--primary-color); box-shadow: 0 4px 6px rgba(99, 102, 241, 0.3); }
+        #jsonOutput { margin: 0; padding: 1.25rem; overflow: auto; word-wrap: break-word; white-space: pre-wrap; font-family: 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 14px; line-height: 1.6; flex: 1; min-height: 0; }
+        #jsonOutput code { display: block; }
+        #jsonTree { padding: 1.25rem; overflow: auto; font-family: 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 14px; line-height: 1.6; flex: 1; min-height: 0; }
+        .token.key { color: #0ea5e9; font-weight: 600; }
+        .token.string { color: #22c55e; }
+        .token.number { color: #f59e0b; font-weight: 500; }
+        .token.boolean { color: #a78bfa; font-weight: 500; }
+        .token.null { color: #ef4444; font-style: italic; }
+        .token.punctuation { color: var(--text-muted); }
+        details.json-node { padding: .375rem .75rem; margin-left: .75rem; margin-top: 0; margin-bottom: 0; border-left: 2px solid var(--border-color); transition: all 0.2s; }
+        details.json-node:hover { border-left-color: var(--primary-color); }
+        details.json-node > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: .625rem; user-select: none; padding: .25rem .5rem; border-radius: 6px; transition: all 0.15s; }
+        details.json-node > summary::-webkit-details-marker { display:none; }
+        details.json-node > summary::before { content: '?'; display: inline-block; margin-right: .375rem; transition: transform 0.2s; color: var(--primary-color); font-size: 10px; }
+        details.json-node[open] > summary::before { transform: rotate(90deg); }
+        details.json-node > summary:hover { background: rgba(99, 102, 241, 0.15); }
+        .node-label { font-weight: 600; color: var(--text-color); }
+        .node-meta { font-size: 12px; color: var(--text-muted); font-style: italic; }
+        .node-leaf { padding: .375rem .75rem; margin-left: 1.5rem; border-radius: 4px; transition: all 0.2s; }
+        .node-leaf:hover { background: var(--background-alt); }
+        .hidden { display: none !important; }
+        .btn { padding: .625rem 1rem; border-radius: 10px; border: 1px solid var(--border-color); background: var(--background); cursor: pointer; transition: all 0.2s; font-weight: 500; font-size: 14px; }
+        .btn:hover { background: var(--background-alt); transform: translateY(-2px); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        .btn:active { transform: translateY(0); }
+        .btn.primary { background: linear-gradient(135deg, var(--primary-color), #7c3aed); color: #fff; border-color: var(--primary-color); box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3); }
+        .btn.primary:hover { opacity: 0.95; box-shadow: 0 6px 12px rgba(99, 102, 241, 0.4); }
+        .inline-controls { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+        .inline-controls label { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: .375rem; cursor: pointer; padding: .375rem .625rem; border-radius: 6px; transition: all 0.2s; }
+        .inline-controls label:hover { background: var(--background-alt); color: var(--text-color); }
+        .inline-controls select { cursor: pointer; padding: .375rem .625rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--background); color: var(--text-color); transition: all 0.2s; }
+        .inline-controls select:hover, .inline-controls select:focus { border-color: var(--primary-color); outline: none; }
+        .inline-controls input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-color: var(--primary-color); }
+        
+        /* Quick Format Button Section */
+        .quick-format-section { 
+            padding: 1rem 1.25rem; 
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(124, 58, 237, 0.05)); 
+            border-top: 1px solid var(--border-color); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+        }
+        .btn-quick-format { 
+            padding: 0.875rem 2rem; 
+            border-radius: 12px; 
+            border: 2px solid var(--primary-color); 
+            background: linear-gradient(135deg, var(--primary-color), #7c3aed); 
+            color: #fff; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            font-weight: 600; 
+            font-size: 16px; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.75rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        .btn-quick-format:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+            background: linear-gradient(135deg, #5b21b6, var(--primary-color));
+        }
+        .btn-quick-format:active { 
+            transform: translateY(-1px); 
+        }
+        .btn-quick-format svg { 
+            width: 24px; 
+            height: 24px; 
+        }
+        
+        @media (max-width: 768px) { 
+            .panel { height: 500px; }
+            .panel-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+            .inline-controls { width: 100%; justify-content: space-between; }
+            .panel-actions { width: 100%; }
+            .btn-quick-format { 
+                width: 100%; 
+                justify-content: center; 
+                padding: 1rem; 
+                font-size: 15px; 
+            }
+        }
+    </style>
+    <script src="shared/js/navbar-loader.js" defer></script>
+</head>
+<body>
+    <!-- NAVIGATION SECTION -->
+        <nav class="navbar" role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <a href="https://onlineconvert.co/" class="navbar-brand">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-label="OnlineConvert Logo">
+                    <circle cx="16" cy="16" r="14" stroke-width="2"></circle>
+                    <g class="logo-orbit">
+                        <circle class="logo-orbit-dot" cx="16" cy="4" r="2"></circle>
+                    </g>
+                    <path d="M10 16h12M16 10v12" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <span class="brand-name">OnlineConvert</span>
+            </a>
+            <button class="mobile-toggle" aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="nav-menu">
+                <!-- IMAGE TOOLS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Image conversion tools menu">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        Image
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Converters</h4>
+                            <a href="/png-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to JPG format with quality control</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to PNG format with transparency support</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to PNG format</span>
+                                </div>
+                            </a>
+                            <a href="/png-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to JPG format</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/svg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">SVG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert scalable vector graphics to raster images</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Editors</h4>
+                            <a href="/image-compressor.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 8h14M5 8a2 2 0 1 1 0-4h14a2 2 0 1 1 0 4M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Compressor</span>
+                                    <span class="dropdown-link-desc">Reduce image file size without noticeable quality loss</span>
+                                </div>
+                            </a>
+                            <a href="/image-resizer.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Resizer</span>
+                                    <span class="dropdown-link-desc">Resize images to exact dimensions for web, social media, or print</span>
+                                </div>
+                            </a>
+                            <a href="/image-cropper.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14.828 14.828a4 4 0 0 1-5.656 0M9 10h1.586a1 1 0 0 1 .707.293l.707.707A1 1 0 0 0 12.414 11H13m-3 3h1.586a1 1 0 0 1 .707.293l.707.707A1 1 0 0 0 12.414 14H13m0 0v2a2 2 0 0 0 2 2h2M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Cropper</span>
+                                    <span class="dropdown-link-desc">Crop images to specific aspect ratios or custom dimensions</span>
+                                </div>
+                            </a>
+                            <a href="/image-rotator.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Rotator</span>
+                                    <span class="dropdown-link-desc">Rotate and flip images to correct orientation</span>
+                                </div>
+                            </a>
+                                <!-- Background Remover tool intentionally removed per request -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DOCUMENT TOOLS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Document
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Data Converters</h4>
+                            <a href="/markdown-to-html.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Markdown to HTML</span>
+                                    <span class="dropdown-link-desc">Convert Markdown text to clean HTML code</span>
+                                </div>
+                            </a>
+                            <a href="/html-to-markdown.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML to Markdown</span>
+                                    <span class="dropdown-link-desc">Convert HTML code to clean Markdown text</span>
+                                </div>
+                            </a>
+                            <a href="/csv-to-json.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSV to JSON</span>
+                                    <span class="dropdown-link-desc">Convert CSV data to structured JSON format</span>
+                                </div>
+                            </a>
+                            <a href="/json-to-csv.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON to CSV</span>
+                                    <span class="dropdown-link-desc">Convert JSON data to tabular CSV format</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Text Tools</h4>
+                            <a href="/text-to-pdf.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text to PDF</span>
+                                    <span class="dropdown-link-desc">Generate PDF documents from plain text</span>
+                                </div>
+                            </a>
+                            <a href="/text-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Formatter</span>
+                                    <span class="dropdown-link-desc">Format text with case options and styling</span>
+                                </div>
+                            </a>
+                            <a href="/word-counter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Word Counter</span>
+                                    <span class="dropdown-link-desc">Count words, characters, and lines in text</span>
+                                </div>
+                            </a>
+                            <a href="/find-replace.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Find and Replace</span>
+                                    <span class="dropdown-link-desc">Search and replace text with advanced options</span>
+                                </div>
+                            </a>
+                            <a href="/text-diff.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Diff</span>
+                                    <span class="dropdown-link-desc">Compare two texts and highlight differences</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- WEB TOOLS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        Web
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Design Tools</h4>
+                            <a href="/color-converter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 21a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a4 4 0 0 1-4 4zM21 5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v12a4 4 0 0 0 4 4h4a2 2 0 0 0 2-2V5z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Color Converter</span>
+                                    <span class="dropdown-link-desc">Convert between HEX, RGB, HSL, and CMYK color formats</span>
+                                </div>
+                            </a>
+                            <a href="/qr-code-generator.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="16" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="3" y="16" width="5" height="5" rx="1"></rect>
+                                    <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                                    <path d="M21 21v.01"></path>
+                                    <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                                    <path d="M3 12h.01"></path>
+                                    <path d="M12 3h.01"></path>
+                                    <path d="M12 16v.01"></path>
+                                    <path d="M16 12h1"></path>
+                                    <path d="M21 12v.01"></path>
+                                    <path d="M12 21v-1"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">QR Code Generator</span>
+                                    <span class="dropdown-link-desc">Create customizable QR codes for URLs, text, or contact info</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Developer Tools</h4>
+                            <a href="/json-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON Formatter</span>
+                                    <span class="dropdown-link-desc">Format, validate, and beautify JSON data</span>
+                                </div>
+                            </a>
+                            <a href="/html-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML Minifier</span>
+                                    <span class="dropdown-link-desc">Minify HTML code by removing whitespace and comments</span>
+                                </div>
+                            </a>
+                            <a href="/css-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSS Minifier</span>
+                                    <span class="dropdown-link-desc">Minify CSS code for faster webpage loading</span>
+                                </div>
+                            </a>
+                            <a href="/base64-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 9l-6 6 6 6"></path>
+                                    <path d="M20 4v7a4 4 0 0 1-4 4H5"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Base64 Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode Base64 strings for data transmission</span>
+                                </div>
+                            </a>
+                            <a href="/url-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">URL Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode URL components for web development</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CONVERTERS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                        </svg>
+                        All Tools
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Image Converters</h4>
+                            <a href="/png-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to JPG format with quality control</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to PNG format with transparency support</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to PNG format</span>
+                                </div>
+                            </a>
+                            <a href="/png-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to JPG format</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/svg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">SVG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert scalable vector graphics to raster images</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Document Converters</h4>
+                            <a href="/markdown-to-html.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Markdown to HTML Converter</span>
+                                    <span class="dropdown-link-desc">Convert Markdown text to clean HTML code</span>
+                                </div>
+                            </a>
+                            <a href="/html-to-markdown.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML to Markdown Converter</span>
+                                    <span class="dropdown-link-desc">Convert HTML to Markdown for easier editing</span>
+                                </div>
+                            </a>
+                            <a href="/csv-to-json.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSV to JSON Converter</span>
+                                    <span class="dropdown-link-desc">Convert CSV data to JSON format instantly</span>
+                                </div>
+                            </a>
+                            <a href="/json-to-csv.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON to CSV Converter</span>
+                                    <span class="dropdown-link-desc">Convert JSON data to CSV for spreadsheets</span>
+                                </div>
+                            </a>
+                            <a href="/text-to-pdf.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text to PDF</span>
+                                    <span class="dropdown-link-desc">Generate PDF documents from plain text</span>
+                                </div>
+                            </a>
+                            <a href="/text-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Formatter</span>
+                                    <span class="dropdown-link-desc">Format text with case and cleanup tools</span>
+                                </div>
+                            </a>
+                            <a href="/word-counter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Word Counter</span>
+                                    <span class="dropdown-link-desc">Count words, characters, and lines</span>
+                                </div>
+                            </a>
+                            <a href="/find-replace.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Find and Replace</span>
+                                    <span class="dropdown-link-desc">Find and replace text quickly</span>
+                                </div>
+                            </a>
+                            <a href="/text-diff.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Diff</span>
+                                    <span class="dropdown-link-desc">Compare two texts and highlight changes</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Web Tools</h4>
+                            <a href="/css-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSS Minifier & Beautifier</span>
+                                    <span class="dropdown-link-desc">Minify and beautify CSS code for web development</span>
+                                </div>
+                            </a>
+                            <a href="/html-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML Minifier & Beautifier</span>
+                                    <span class="dropdown-link-desc">Minify and beautify HTML code for web development</span>
+                                </div>
+                            </a>
+                            <a href="/json-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON Formatter & Validator</span>
+                                    <span class="dropdown-link-desc">Format, validate, and beautify JSON data</span>
+                                </div>
+                            </a>
+                            <a href="/base64-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 9l-6 6 6 6"></path>
+                                    <path d="M20 4v7a4 4 0 0 1-4 4H5"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Base64 Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode Base64 strings for data transmission</span>
+                                </div>
+                            </a>
+                            <a href="/url-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">URL Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode URL components for web development</span>
+                                </div>
+                            </a>
+                            <a href="/color-converter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 21a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a4 4 0 0 1-4 4zM21 5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v12a4 4 0 0 0 4 4h4a2 2 0 0 0 2-2V5z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Color Converter</span>
+                                    <span class="dropdown-link-desc">Convert between HEX, RGB, HSL, and CMYK color formats</span>
+                                </div>
+                            </a>
+                            <a href="/qr-code-generator.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="16" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="3" y="16" width="5" height="5" rx="1"></rect>
+                                    <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                                    <path d="M21 21v.01"></path>
+                                    <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                                    <path d="M3 12h.01"></path>
+                                    <path d="M12 3h.01"></path>
+                                    <path d="M12 16v.01"></path>
+                                    <path d="M16 12h1"></path>
+                                    <path d="M21 12v.01"></path>
+                                    <path d="M12 21v-1"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">QR Code Generator</span>
+                                    <span class="dropdown-link-desc">Create customizable QR codes for URLs, text, or contact info</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-auth">
+                <a class="btn-login" href="signin.html">Log In</a>
+                <a class="btn-signup" href="signin.html">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">JSON Formatter & Validator</h1>
+            <p class="hero-subtitle">Format, validate, beautify, and minify JSON instantly. Paste or upload your JSON and view it as a collapsible tree. 100% free, no registration, fully browser-based.</p>
+
+            <div class="json-tool">
+                <!-- Output Panel (Formatted Output) -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-actions">
+                            <button class="btn" id="btnCopy" title="Copy formatted JSON to clipboard (Ctrl+C)">📋 Copy Output</button>
+                            <button class="btn" id="btnDownload" title="Download as JSON file (Ctrl+D)">⬇️ Download</button>
+                            <span class="status" id="validationStatus">Waiting for input...</span>
+                        </div>
+                        <div class="output-tabs">
+                            <button class="tab active" data-tab="pretty" id="tabPretty">📄 Pretty</button>
+                            <button class="tab" data-tab="tree" id="tabTree">🌳 Tree View</button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <pre class="code" id="jsonOutput"><code></code></pre>
+                        <div id="jsonTree" class="hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Editor Panel (Input Editor) -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-actions">
+                            <label class="btn" for="jsonFileInput" title="Upload a JSON or text file">
+                                <input type="file" id="jsonFileInput" accept=".json,.txt" style="display:none">
+                                <span>📁 Upload JSON</span>
+                            </label>
+                            <button class="btn primary" id="btnFormat" title="Format with indentation (Ctrl+Enter)">✨ Format JSON</button>
+                            <button class="btn" id="btnMinify" title="Remove all whitespace (Ctrl+B)">📦 Minify</button>
+                            <button class="btn" id="btnClear" title="Clear all input (Ctrl+L)">🗑️ Clear</button>
+                        </div>
+                        <div class="inline-controls">
+                            <label>
+                                Indent Size:
+                                <select id="indentSize">
+                                    <option value="2">2 spaces</option>
+                                    <option value="4" selected>4 spaces</option>
+                                    <option value="\t">Tabs</option>
+                                </select>
+                            </label>
+                            <label>
+                                <input type="checkbox" id="sortKeys">
+                                Sort Keys (A-Z)
+                            </label>
+                            <label title="Automatically format JSON as you type">
+                                <input type="checkbox" id="autoFormat" checked>
+                                🚀 Auto-format on typing
+                            </label>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <textarea id="jsonInput" class="editor" placeholder='Paste your JSON here or drag & drop a .json file. Example: {"name":"OnlineConvert","tools":["Formatter","Validator"]}'></textarea>
+                        <div class="quick-format-section">
+                            <button class="btn-quick-format primary" id="btnQuickFormat" title="Click to format JSON instantly (Ctrl+Enter)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                                <span>Format JSON Now</span>
+                            </button>
+                        </div>
+                        <div class="drop-zone">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span>Drop JSON files here or click Upload</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <h3>Privacy First</h3>
+                    <p>All formatting and validation happen locally in your browser. No data is uploaded or stored.</p>
+                </div>
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
+                    </svg>
+                    <h3>Accurate Validation</h3>
+                    <p>Instant JSON validation with precise error index mapped to line and column for quick fixes.</p>
+                </div>
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 2.2"></path>
+                    </svg>
+                    <h3>Collapsible Viewer</h3>
+                    <p>Switch to Tree view to explore nested JSON with collapsible nodes using a clean, readable layout.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How to Format JSON</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Paste or Upload</h3>
+                    <p>Paste JSON into the editor or upload a .json/.txt file. Drag & drop is supported.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Choose Options</h3>
+                    <p>Set indentation size, enable key sorting, and toggle live validation as needed.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Format & View</h3>
+                    <p>Click Format or Minify, then copy or download the result. Explore structure in Tree view.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT JSON FORMATTER SECTION -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">What is JSON Formatter & Validator?</h2>
+
+                    <div class="converter-overview">
+                        <div class="overview-content">
+                            <p><strong>JSON Formatter & Validator</strong> is a free online tool to beautify, validate, and minify JavaScript Object Notation (JSON). It helps developers and users quickly inspect and correct JSON by providing pretty printing, error locations, key sorting, and a collapsible tree viewer.</p>
+
+                            <div class="key-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">Instant</div>
+                                    <div class="stat-label">Validation</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">Tree</div>
+                                    <div class="stat-label">Viewer</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">100%</div>
+                                    <div class="stat-label">Browser-Based</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Key Features</h3>
+                    <div class="features-comparison">
+                        <table class="features-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Our Tool</th>
+                                    <th>Traditional Tools</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Validation</strong></td>
+                                    <td>✅ Error index ✅ line & column</td>
+                                    <td>❌ Vague error messages</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Beautify/Minify</strong></td>
+                                    <td>✅ Indent: 2/4/Tabs</td>
+                                    <td>❌ Fixed formatting only</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Key Sorting</strong></td>
+                                    <td>✅ Recursive sort</td>
+                                    <td>❌ Limited or absent</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Viewer</strong></td>
+                                    <td>✅ Collapsible tree</td>
+                                    <td>❌ Flat output</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Privacy</strong></td>
+                                    <td>✅ 100% Browser-Based</td>
+                                    <td>❌ Server Upload Required</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Common Use Cases</h3>
+                    <div class="use-cases-grid">
+                        <table class="use-cases-table">
+                            <thead>
+                                <tr>
+                                    <th>Use Case</th>
+                                    <th>Benefits</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>🔌 API Debugging</strong><br/>Inspect API responses</td>
+                                    <td>Pretty print & validate</td>
+                                    <td>Find malformed JSON quickly</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>⚙️ Config Files</strong><br/>Edit app settings</td>
+                                    <td>Beautify & sort keys</td>
+                                    <td>Improves readability</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>🧪 Test Data</strong><br/>Craft fixtures</td>
+                                    <td>Minify for storage</td>
+                                    <td>Consistent formatting</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>📝 Documentation</strong><br/>Example payloads</td>
+                                    <td>Clean, readable JSON</td>
+                                    <td>Copy & download easily</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Security and Privacy</h3>
+                    <div class="security-highlight">
+                        <p><strong>Your privacy is our priority.</strong> All processing occurs locally in your browser using JavaScript. No JSON is uploaded, stored, or transmitted.</p>
+                    </div>
+
+                    <h3>Troubleshooting</h3>
+                    <div class="troubleshooting-list">
+                        <div class="trouble-item">
+                            <h4>Unexpected token error</h4>
+                            <p>Check for trailing commas, unquoted keys, or single quotes. The error index maps to the exact line and column.</p>
+                        </div>
+                        <div class="trouble-item">
+                            <h4>Large files</h4>
+                            <p>For very large JSON, prefer Tree view and disable live validation to improve responsiveness.</p>
+                        </div>
+                        <div class="trouble-item">
+                            <h4>Encoding issues</h4>
+                            <p>Ensure input is UTF-8. Convert other encodings to UTF-8 before formatting.</p>
+                        </div>
+                    </div>
+
+                    <h3>Alternative Tools</h3>
+                    <p>You might also consider:</p>
+
+                    <div class="alternative-tools">
+                        <div class="alt-tool">
+                            <h4>CSV to JSON</h4>
+                            <p>Convert tabular data to JSON</p>
+                        </div>
+                        <div class="alt-tool">
+                            <h4>JSON to CSV</h4>
+                            <p>Transform JSON objects to rows</p>
+                        </div>
+                        <div class="alt-tool">
+                            <h4>Text Formatter</h4>
+                            <p>Clean and structure plain text</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELEVANT TOOLS SECTION -->
+    <section class="relevant-tools">
+        <div class="container">
+            <h2 class="section-title">Relevant Tools</h2>
+            <p class="section-subtitle">Quickly jump to related developer and data tools to continue your workflow without leaving the site.</p>
+            <div class="relevant-tools-grid">
+                <a class="relevant-tool-card" href="/json-to-csv.html">
+                    <div class="relevant-tool-title">JSON to CSV</div>
+                    <div class="relevant-tool-desc">Export JSON data into CSV format for spreadsheets.</div>
+                </a>
+                <a class="relevant-tool-card" href="/csv-to-json.html">
+                    <div class="relevant-tool-title">CSV to JSON</div>
+                    <div class="relevant-tool-desc">Convert CSV data into structured JSON format.</div>
+                </a>
+                <a class="relevant-tool-card" href="/base64-encoder-decoder.html">
+                    <div class="relevant-tool-title">Base64 Encoder & Decoder</div>
+                    <div class="relevant-tool-desc">Encode and decode Base64 strings instantly.</div>
+                </a>
+                <a class="relevant-tool-card" href="/url-encoder-decoder.html">
+                    <div class="relevant-tool-title">URL Encoder & Decoder</div>
+                    <div class="relevant-tool-desc">Encode and decode URL components easily.</div>
+                </a>
+                <a class="relevant-tool-card" href="/text-formatter.html">
+                    <div class="relevant-tool-title">Text Formatter</div>
+                    <div class="relevant-tool-desc">Clean, transform, and format text instantly.</div>
+                </a>
+                <a class="relevant-tool-card" href="/find-replace.html">
+                    <div class="relevant-tool-title">Find and Replace</div>
+                    <div class="relevant-tool-desc">Quickly search and replace text in bulk.</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- USAGE RULES SECTION -->
+    <section class="usage-rules">
+        <div class="container">
+            <div class="rules-content">
+                <h2 class="section-title">Usage Rules & Requirements</h2>
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <h3>📝 Input Requirements</h3>
+                        <ul>
+                            <li>Supported input: JSON strings or files (.json/.txt)</li>
+                            <li>Maximum recommended size: ~10MB</li>
+                            <li>Valid UTF-8 encoding</li>
+                            <li>Standard JSON syntax only</li>
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <h3>🌐 Browser Compatibility</h3>
+                        <ul>
+                            <li>Modern browsers with JavaScript enabled</li>
+                            <li>Chrome, Firefox, Edge, Safari, Opera</li>
+                            <li>Minimum 512MB RAM recommended</li>
+                            <li>Best viewed on desktop for large JSON</li>
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <h3>🔒 Privacy & Security</h3>
+                        <ul>
+                            <li>All processing happens locally</li>
+                            <li>No uploads or external APIs</li>
+                            <li>No data stored or transmitted</li>
+                            <li>100% browser-based formatting</li>
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <h3>⚡ Performance Guidelines</h3>
+                        <ul>
+                            <li>Disable live validation for very large files</li>
+                            <li>Use Tree view to navigate nested data</li>
+                            <li>Minify to reduce file size</li>
+                            <li>Sorting keys may increase processing time</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rules-notice">
+                    <p><strong>Important:</strong> This tool is provided as-is for personal and commercial use. While we strive for accuracy, please verify formatted data before use in production environments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+                <!-- FOOTER SECTION -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/png-to-jpg.html">Image Converters</a></li>
+                        <li><a href="/markdown-to-html.html">Document Tools</a></li>
+                        <li><a href="/color-converter.html">Web Utilities</a></li>
+                        <li><a href="/qr-code-generator.html">QR Code Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="api-documentation.html">API Documentation</a></li>
+                        <li><a href="system-status.html">System Status</a></li>
+                        <li><a href="security.html">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <a href="https://onlineconvert.co/" class="footer-logo">
+                    <svg class="logo-icon-footer" viewBox="0 0 32 32" fill="none" stroke="currentColor">
+                        <circle cx="16" cy="16" r="14" stroke-width="2"></circle>
+                        <path d="M10 16h12M16 10v12" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                    <span>OnlineConvert</span>
+                </a>
+                <p class="copyright">© 2026 OnlineConvert.co All rights reserved.</p>
+                <div class="language-selector">
+                    <span>English</span>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M7 10l5 5 5-5z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="shared/js/notify.js"></script>
+    <!-- Auto-update current year in footer -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const yearElement = document.getElementById('current-year');
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+    });
+    </script>
+    <script>
+// ============================================
+// INITIALIZATION AND DOM ELEMENTS
+// ============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    // DOM Elements
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    // Search Elements
+    const searchContainer = document.querySelector('.search-container');
+    const searchInput = document.querySelector('.search-input');
+    const searchResults = document.querySelector('.search-results');
+
+    // JSON Tool Elements
+    const jsonInput = document.getElementById('jsonInput');
+    const jsonFileInput = document.getElementById('jsonFileInput');
+    const validationStatus = document.getElementById('validationStatus');
+    const indentSize = document.getElementById('indentSize');
+    const sortKeys = document.getElementById('sortKeys');
+    const autoFormat = document.getElementById('autoFormat');
+    const btnQuickFormat = document.getElementById('btnQuickFormat');
+
+    const btnFormat = document.getElementById('btnFormat');
+    const btnMinify = document.getElementById('btnMinify');
+    const btnClear = document.getElementById('btnClear');
+    const btnCopy = document.getElementById('btnCopy');
+    const btnDownload = document.getElementById('btnDownload');
+
+    const tabPretty = document.getElementById('tabPretty');
+    const tabTree = document.getElementById('tabTree');
+    const jsonOutput = document.getElementById('jsonOutput').querySelector('code');
+    const jsonTree = document.getElementById('jsonTree');
+
+    // State Variables
+    let activeNavItem = null;
+    let hoverTimeout;
+
+    // Tools Database for Search
+    const toolsDatabase = [
+        { name: 'PNG to JPG Converter', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>', url: 'png-to-jpg.html' },
+        { name: 'JPG to PNG Converter', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>', url: 'jpg-to-png.html' },
+        { name: 'WebP to PNG Converter', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>', url: 'webp-to-png.html' },
+        { name: 'PNG to WebP Converter', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>', url: 'png-to-webp.html' },
+        { name: 'WebP to JPG Converter', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>', url: 'webp-to-jpg.html' },
+        { name: 'JPG to WebP Converter', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>', url: 'jpg-to-webp.html' },
+        { name: 'SVG to PNG Converter', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>', url: 'svg-to-png.html' },
+        { name: 'Image Compressor', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14M5 8a2 2 0 1 1 0-4h14a2 2 0 1 1 0 4M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"></path></svg>', url: 'image-compressor.html' },
+        { name: 'Image Resizer', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>', url: 'image-resizer.html' },
+        { name: 'Image Cropper', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.828 14.828a4 4 0 0 1-5.656 0M9 10h1.586a1 1 0 0 1 .707.293l.707.707A1 1 0 0 0 12.414 11H13m-3 3h1.586a1 1 0 0 1 .707.293l.707.707A1 1 0 0 0 12.414 14H13m0 0v2a2 2 0 0 0 2 2h2M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"></path></svg>', url: 'image-cropper.html' },
+        { name: 'Image Rotator', category: 'Image Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>', url: 'image-rotator.html' },
+        { name: 'Markdown to HTML', category: 'Document Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>', url: 'markdown-to-html.html' },
+        { name: 'HTML to Markdown', category: 'Document Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>', url: 'html-to-markdown.html' },
+        { name: 'CSV to JSON', category: 'Document Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>', url: 'csv-to-json.html' },
+        { name: 'JSON to CSV', category: 'Document Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>', url: 'json-to-csv.html' },
+        { name: 'Text to PDF', category: 'Document Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>', url: 'text-to-pdf.html' },
+        { name: 'Text Formatter', category: 'Document Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>', url: 'text-formatter.html' },
+        { name: 'Word Counter', category: 'Document Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>', url: 'word-counter.html' },
+        { name: 'Find and Replace', category: 'Document Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>', url: 'find-replace.html' },
+        { name: 'Text Diff', category: 'Document Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>', url: 'text-diff.html' },
+        { name: 'CSS Minifier & Beautifier', category: 'Web Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>', url: 'css-minifier.html' },
+        { name: 'HTML Minifier & Beautifier', category: 'Web Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>', url: 'html-minifier.html' },
+        { name: 'JSON Formatter & Validator', category: 'Web Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>', url: 'json-formatter.html' },
+        { name: 'Base64 Encoder & Decoder', category: 'Web Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 9l-6 6 6 6"></path><path d="M20 4v7a4 4 0 0 1-4 4H5"></path></svg>', url: 'base64-encoder-decoder.html' },
+        { name: 'URL Encoder & Decoder', category: 'Web Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>', url: 'url-encoder-decoder.html' },
+        { name: 'Color Converter', category: 'Web Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 21a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a4 4 0 0 1-4 4zM21 5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v12a4 4 0 0 0 4 4h4a2 2 0 0 0 2-2V5z"></path></svg>', url: 'color-converter.html' },
+        { name: 'QR Code Generator', category: 'Web Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="5" rx="1"></rect><rect x="16" y="3" width="5" height="5" rx="1"></rect><rect x="3" y="16" width="5" height="5" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>', url: 'qr-code-generator.html' }
+    ];
+
+    // Initialize Application
+    init();
+
+    function init() {
+        setupEventListeners();
+        updateSearchResults(toolsDatabase);
+        setupIntersectionObserver();
+        updateValidation();
+    }
+
+    // ============================================
+    // NAVIGATION FUNCTIONS
+    // ============================================
+
+    function setupEventListeners() {
+        // Mobile menu toggle
+        if (mobileToggle && navMenu) {
+            mobileToggle.addEventListener('click', toggleMobileMenu);
+        }
+
+        // Navigation dropdown functionality
+        setupNavigation();
+
+        // Search functionality
+        setupSearch();
+
+        // JSON tool handlers
+        setupJsonTool();
+
+        // Window resize
+        window.addEventListener('resize', handleWindowResize);
+
+        // Keyboard shortcuts
+        setupKeyboardShortcuts();
+
+        // Smooth scrolling for anchor links
+        setupSmoothScrolling();
+
+        // Click outside
+        document.addEventListener('click', handleClickOutside);
+    }
+
+    function setupNavigation() {
+        // Navigation now uses pure CSS hover for dropdown functionality
+        // No JavaScript event listeners needed for desktop hover behavior
+        // This ensures dropdowns open/close smoothly on hover without any JS interference
+    }
+
+    function toggleMobileMenu() {
+        navMenu.classList.toggle('active');
+        mobileToggle.innerHTML = navMenu.classList.contains('active') ? 
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' : 
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+        if (navMenu.classList.contains('active')) { searchContainer.classList.remove('active'); }
+    }
+
+    // ============================================
+    // SEARCH FUNCTIONS
+    // ============================================
+
+    function setupSearch() {
+        if (!searchContainer || !searchInput) return;
+
+        searchInput.addEventListener('focus', function() {
+            searchContainer.classList.add('active');
+            navMenu.classList.remove('active');
+            if (mobileToggle) {
+                mobileToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+            }
+        });
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.trim().toLowerCase();
+            if (searchTerm.length === 0) { updateSearchResults(toolsDatabase); return; }
+            const filteredTools = toolsDatabase.filter(tool => tool.name.toLowerCase().includes(searchTerm) || tool.category.toLowerCase().includes(searchTerm));
+            updateSearchResults(filteredTools);
+        });
+
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value.trim();
+                if (searchTerm) { performSearch(searchTerm); }
+            }
+            if (e.key === 'Escape') {
+                searchContainer.classList.remove('active');
+                this.value = '';
+                updateSearchResults(toolsDatabase);
+            }
+        });
+    }
+
+    function updateSearchResults(tools) {
+        if (!searchResults) return;
+        if (tools.length === 0) {
+            searchResults.innerHTML = `
+                <div class="search-result-item">
+                    <div class="search-result-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="M21 21l-4.35-4.35"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="search-result-title">No tools found</div>
+                        <div class="search-result-category">Try different keywords</div>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+        const toolsByCategory = {};
+        tools.forEach(tool => { if (!toolsByCategory[tool.category]) { toolsByCategory[tool.category] = []; } toolsByCategory[tool.category].push(tool); });
+        let html = '';
+        let isFirstCategory = true;
+        Object.keys(toolsByCategory).forEach(category => {
+            if (!isFirstCategory) { html += '<div class="search-result-divider"></div>'; }
+            isFirstCategory = false;
+            html += `<div class="search-result-category-title">${category}</div>`;
+            toolsByCategory[category].forEach(tool => {
+                html += `
+                    <!-- <a href="${tool.url}" class="search-result-item" data-tool="${tool.name}"> -->
+                        <div class="search-result-icon">${tool.icon}</div>
+                        <div>
+                            <div class="search-result-title">${tool.name}</div>
+                            <div class="search-result-category">${category}</div>
+                        </div>
+                    </a>
+                `;
+            });
+        });
+        searchResults.innerHTML = html;
+    }
+
+    function performSearch(searchTerm) {
+        const searchUrl = `search.html?q=${encodeURIComponent(searchTerm)}`;
+        window.location.href = searchUrl;
+    }
+
+    // ============================================
+    // JSON TOOL FUNCTIONS
+    // ============================================
+
+    let autoFormatTimer = null;
+
+    function setupJsonTool() {
+        // File input
+        jsonFileInput.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (file.size > 10 * 1024 * 1024) {
+                showNotification('❌ File is too large (max 10MB)', 'error');
+                jsonFileInput.value = '';
+                return;
+            }
+            try {
+                const text = await file.text();
+                jsonInput.value = text;
+                updateValidation();
+                autoFormatJson();
+                showNotification(`✅ Loaded ${file.name} (${(file.size / 1024).toFixed(2)} KB)`, 'success');
+            } catch (err) {
+                showNotification('❌ Failed to read file. Please ensure it\'s a valid JSON file.', 'error');
+            } finally {
+                jsonFileInput.value = '';
+            }
+        });
+
+        // Drag & drop
+        const dropZone = document.querySelector('.drop-zone');
+        if (dropZone) {
+            dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+            dropZone.addEventListener('dragleave', (e) => { e.preventDefault(); dropZone.classList.remove('drag-over'); });
+            dropZone.addEventListener('drop', async (e) => {
+                e.preventDefault(); 
+                dropZone.classList.remove('drag-over');
+                const file = e.dataTransfer.files?.[0];
+                if (!file) return;
+                if (file.size > 10 * 1024 * 1024) {
+                    showNotification('❌ File is too large (max 10MB)', 'error');
+                    return;
+                }
+                try {
+                    const text = await file.text();
+                    jsonInput.value = text;
+                    updateValidation();
+                    autoFormatJson();
+                    showNotification(`✅ File dropped: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`, 'success');
+                } catch (err) {
+                    showNotification('❌ Failed to read dropped file. Please ensure it\'s a valid JSON file.', 'error');
+                }
+            });
+        }
+
+        // Buttons
+        btnFormat.addEventListener('click', formatJson);
+        btnMinify.addEventListener('click', minifyJson);
+        btnClear.addEventListener('click', () => { jsonInput.value = ''; jsonOutput.innerHTML = ''; jsonTree.innerHTML = ''; updateValidation(); });
+        btnCopy.addEventListener('click', copyOutput);
+        btnDownload.addEventListener('click', downloadOutput);
+        btnQuickFormat.addEventListener('click', formatJson);
+
+        // Tabs
+        tabPretty.addEventListener('click', () => switchTab('pretty'));
+        tabTree.addEventListener('click', () => switchTab('tree'));
+        
+        // Auto-format when settings change
+        indentSize.addEventListener('change', () => {
+            const text = jsonInput.value.trim();
+            if (text) autoFormatJson();
+        });
+        
+        sortKeys.addEventListener('change', () => {
+            const text = jsonInput.value.trim();
+            if (text) autoFormatJson();
+        });
+
+        // Auto-format and validate with debouncing
+        jsonInput.addEventListener('input', () => {
+            // Clear previous timer
+            if (autoFormatTimer) {
+                clearTimeout(autoFormatTimer);
+            }
+            
+            // Always validate immediately
+            updateValidation();
+            
+            // Auto-format if enabled, after 800ms of no typing
+            if (autoFormat && autoFormat.checked) {
+                autoFormatTimer = setTimeout(() => {
+                    const text = jsonInput.value.trim();
+                    if (text) {
+                        autoFormatJson();
+                    }
+                }, 800);
+            }
+        });
+    }
+
+    function parseJsonWithPosition(text) {
+        try {
+            const obj = JSON.parse(text);
+            return { ok: true, obj };
+        } catch (e) {
+            const message = e.message || 'Invalid JSON';
+            const match = message.match(/position (\d+)/);
+            let index = null;
+            if (match) { index = parseInt(match[1], 10); }
+            let line = null, col = null;
+            if (index !== null) {
+                let i = 0, l = 1, c = 1;
+                while (i < text.length && i < index) {
+                    const ch = text[i++];
+                    if (ch === '\n') { l++; c = 1; } else { c++; }
+                }
+                line = l; col = c;
+            }
+            return { ok: false, error: message, index, line, col };
+        }
+    }
+
+    function sortJsonKeysDeep(value) {
+        if (Array.isArray(value)) {
+            return value.map(sortJsonKeysDeep);
+        } else if (value && typeof value === 'object') {
+            const sorted = {};
+            Object.keys(value).sort().forEach(k => { sorted[k] = sortJsonKeysDeep(value[k]); });
+            return sorted;
+        }
+        return value;
+    }
+
+    function getIndentString() {
+        const v = indentSize.value;
+        return v === '\\t' || v === '\t' ? '\t' : ' '.repeat(parseInt(v, 10));
+    }
+
+    function autoFormatJson() {
+        const text = jsonInput.value.trim();
+        if (!text) { 
+            jsonOutput.innerHTML = ''; 
+            jsonTree.innerHTML = ''; 
+            return; 
+        }
+        const parsed = parseJsonWithPosition(text);
+        if (!parsed.ok) {
+            updateValidation(parsed);
+            return;
+        }
+        const obj = sortKeys.checked ? sortJsonKeysDeep(parsed.obj) : parsed.obj;
+        const formatted = JSON.stringify(obj, null, getIndentString());
+        jsonOutput.innerHTML = syntaxHighlight(formatted);
+        buildTreeView(obj);
+        updateValidation({ ok: true });
+        const activeTab = document.querySelector('.tab.active')?.dataset.tab || 'pretty';
+        switchTab(activeTab);
+    }
+
+    function formatJson() {
+        const text = jsonInput.value.trim();
+        if (!text) { showNotification('⚠️ Please paste or upload JSON to format', 'error'); return; }
+        const parsed = parseJsonWithPosition(text);
+        if (!parsed.ok) {
+            updateValidation(parsed);
+            showNotification(`❌ Invalid JSON at ${parsed.line ? `line ${parsed.line}, column ${parsed.col}` : 'unknown location'}`, 'error');
+            return;
+        }
+        const obj = sortKeys.checked ? sortJsonKeysDeep(parsed.obj) : parsed.obj;
+        const formatted = JSON.stringify(obj, null, getIndentString());
+        jsonOutput.innerHTML = syntaxHighlight(formatted);
+        buildTreeView(obj);
+        updateValidation({ ok: true });
+        switchTab(document.querySelector('.tab.active')?.dataset.tab || 'pretty');
+        showNotification('✅ JSON formatted successfully!', 'success');
+    }
+
+    function minifyJson() {
+        const text = jsonInput.value.trim();
+        if (!text) { showNotification('⚠️ Please paste or upload JSON to minify', 'error'); return; }
+        const parsed = parseJsonWithPosition(text);
+        if (!parsed.ok) {
+            updateValidation(parsed);
+            showNotification(`❌ Invalid JSON at ${parsed.line ? `line ${parsed.line}, column ${parsed.col}` : 'unknown location'}`, 'error');
+            return;
+        }
+        const obj = sortKeys.checked ? sortJsonKeysDeep(parsed.obj) : parsed.obj;
+        const minified = JSON.stringify(obj);
+        jsonOutput.innerHTML = syntaxHighlight(minified);
+        buildTreeView(obj);
+        updateValidation({ ok: true });
+        switchTab('pretty');
+        showNotification('✅ JSON minified successfully!', 'success');
+    }
+
+    function updateValidation(parsed) {
+        const text = jsonInput.value.trim();
+        if (!text) { validationStatus.textContent = 'Waiting for input�'; validationStatus.className = 'status'; return; }
+        if (!parsed) { parsed = parseJsonWithPosition(text); }
+        if (parsed.ok) {
+            validationStatus.textContent = 'Valid JSON';
+            validationStatus.className = 'status valid';
+        } else {
+            const loc = parsed.line != null && parsed.col != null ? `Line ${parsed.line}, Col ${parsed.col}` : 'Unknown location';
+            validationStatus.textContent = `Invalid JSON: ${loc}`;
+            validationStatus.className = 'status error';
+        }
+    }
+
+    function syntaxHighlight(json) {
+        const esc = json.replace(/[&<>]/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+        return esc.replace(/(".*?"\s*:)|(".*?")|(\btrue\b|\bfalse\b)|(\bnull\b)|(-?\d+(?:\.\d+)?(?:[eE][+\-]?\d+)?)/g, function(match, key, str, bool, nul, num) {
+            if (key) return `<span class="token key">${key}</span>`;
+            if (str) return `<span class="token string">${str}</span>`;
+            if (bool) return `<span class="token boolean">${bool}</span>`;
+            if (nul) return `<span class="token null">${nul}</span>`;
+            if (num) return `<span class="token number">${num}</span>`;
+            return match;
+        }).replace(/[{}\[\]:,]/g, (p) => `<span class="token punctuation">${p}</span>`);
+    }
+
+    function buildTreeView(obj) {
+        jsonTree.innerHTML = '';
+        const root = buildNode(obj, 'root');
+        jsonTree.appendChild(root);
+    }
+
+    function buildNode(value, label) {
+        if (Array.isArray(value)) {
+            const details = document.createElement('details');
+            details.className = 'json-node';
+            details.open = true;
+            const summary = document.createElement('summary');
+            summary.innerHTML = `<span class="node-label">[Array]</span> <span class="node-meta">(${value.length} items)</span>`;
+            details.appendChild(summary);
+            value.forEach((item, idx) => { details.appendChild(buildNode(item, idx)); });
+            return details;
+        }
+        if (value && typeof value === 'object') {
+            const details = document.createElement('details');
+            details.className = 'json-node';
+            details.open = true;
+            const keys = Object.keys(value);
+            const summary = document.createElement('summary');
+            summary.innerHTML = `<span class="node-label">{Object}</span> <span class="node-meta">(${keys.length} keys)</span>`;
+            details.appendChild(summary);
+            keys.forEach(k => {
+                const child = buildNode(value[k], k);
+                details.appendChild(child);
+            });
+            return details;
+        }
+        const div = document.createElement('div');
+        div.className = 'node-leaf';
+        const valType = value === null ? 'null' : typeof value;
+        const display = typeof value === 'string' ? `"${value}"` : String(value);
+        div.innerHTML = `<span class="node-label">${label}</span>: <span class="token ${valType}">${display}</span>`;
+        return div;
+    }
+
+    function switchTab(tab) {
+        if (tab === 'pretty') {
+            tabPretty.classList.add('active');
+            tabTree.classList.remove('active');
+            jsonOutput.classList.remove('hidden');
+            jsonTree.classList.add('hidden');
+            // Ensure scroll position starts at top when switching
+            try { jsonOutput.parentElement && (jsonOutput.parentElement.scrollTop = 0); } catch {}
+            try { jsonOutput.scrollTop = 0; } catch {}
+        } else {
+            tabTree.classList.add('active');
+            tabPretty.classList.remove('active');
+            jsonOutput.classList.add('hidden');
+            jsonTree.classList.remove('hidden');
+            // Ensure scroll position starts at top when switching
+            try { jsonTree.parentElement && (jsonTree.parentElement.scrollTop = 0); } catch {}
+            try { jsonTree.scrollTop = 0; } catch {}
+        }
+    }
+
+    async function copyOutput() {
+        const prettyVisible = !jsonOutput.classList.contains('hidden');
+        const text = prettyVisible ? jsonOutput.innerText : jsonInput.value.trim();
+        if (!text) { showNotification('❌ Nothing to copy. Format JSON first.', 'error'); return; }
+        try {
+            await navigator.clipboard.writeText(text);
+            showNotification('✅ Copied to clipboard!', 'success');
+        } catch {
+            showNotification('❌ Failed to copy. Please try again.', 'error');
+        }
+    }
+
+    function downloadOutput() {
+        const prettyVisible = !jsonOutput.classList.contains('hidden');
+        const content = prettyVisible ? jsonOutput.innerText : jsonInput.value.trim();
+        if (!content) { showNotification('❌ Nothing to download. Format JSON first.', 'error'); return; }
+        const blob = new Blob([content], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `formatted_${Date.now()}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showNotification('✅ Download started!', 'success');
+    }
+
+    // ============================================
+    // UTILITY & MISC
+    // ============================================
+
+    function showNotification(message, type = 'info') {
+        if (window.ocNotify) return window.ocNotify(message, type);
+        const existingNotification = document.querySelector('.notification');
+        if (existingNotification) {
+            existingNotification.remove();
+        }
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = message;
+        textSpan.style.flex = '1';
+        textSpan.style.lineHeight = '1.5';
+        notification.appendChild(textSpan);
+        
+        // Add close button
+        const closeBtn = document.createElement('button');
+        closeBtn.innerHTML = '×';
+        closeBtn.style.cssText = 'background: none; border: none; color: inherit; font-size: 24px; cursor: pointer; padding: 0 0.5rem;';
+        closeBtn.onclick = () => {
+            notification.classList.remove('show');
+            setTimeout(() => notification.remove(), 300);
+        };
+        notification.appendChild(closeBtn);
+        
+        document.body.appendChild(notification);
+        
+        // Trigger animation
+        setTimeout(() => notification.classList.add('show'), 10);
+        
+        // Auto-remove after 4 seconds
+        const timeout = setTimeout(() => {
+            notification.classList.remove('show');
+            setTimeout(() => notification.remove(), 300);
+        }, 4000);
+        
+        // Cancel timeout on close
+        closeBtn.addEventListener('click', () => {
+            clearTimeout(timeout);
+        });
+    }
+
+    function handleClickOutside(e) {
+        if (navMenu && navMenu.classList.contains('active') && !e.target.closest('.navbar') && !e.target.closest('.mobile-toggle')) {
+            navMenu.classList.remove('active');
+            if (mobileToggle) {
+                mobileToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+            }
+        }
+        if (window.innerWidth <= 768) {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                if (dropdown.classList.contains('active') && !e.target.closest('.dropdown')) {
+                    dropdown.classList.remove('active');
+                }
+            });
+        }
+        if (searchContainer && searchContainer.classList.contains('active') && !e.target.closest('.search-container') && !e.target.closest('.search-toggle')) {
+            searchContainer.classList.remove('active');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            updateSearchResults(toolsDatabase);
+        }
+    }
+
+    function handleWindowResize() {
+        if (window.innerWidth > 768) {
+            navMenu.classList.remove('active');
+            if (mobileToggle) {
+                mobileToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+            }
+            closeAllDropdowns();
+        }
+    }
+
+    function closeAllDropdowns() {
+        const dropdowns = document.querySelectorAll('.dropdown.active');
+        dropdowns.forEach(dropdown => {
+            dropdown.classList.remove('active');
+        });
+    }
+
+    function setupKeyboardShortcuts() {
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (searchContainer) { searchContainer.classList.add('active'); if(searchInput) searchInput.focus(); }
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); formatJson(); }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); minifyJson(); }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') { e.preventDefault(); downloadOutput(); }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'l') { e.preventDefault(); jsonInput.value=''; jsonOutput.innerHTML=''; jsonTree.innerHTML=''; updateValidation(); }
+        });
+    }
+
+    function setupSmoothScrolling() {
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' && e.target.getAttribute('href')?.startsWith('#')) {
+                e.preventDefault();
+                const targetId = e.target.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) { targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            }
+        });
+    }
+
+    function setupIntersectionObserver() {
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('animate-in'); } });
+        }, observerOptions);
+        document.querySelectorAll('.feature-card, .step, .tool-card, .about-feature, .use-case').forEach(el => { observer.observe(el); });
+    }
+});
+    </script>
+    <script src="tools-database.js"></script>
+    <script src="search-bootstrap.js" defer></script>
+    
+        <script src="/scroll-to-top.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,172 @@
+# ============================================
+# SECURITY HEADERS - CRITICAL
+# ============================================
+# These headers protect against common web vulnerabilities
+# Uncomment the sections below based on your Apache modules
+
+<IfModule mod_headers.c>
+    # Prevent framing (Clickjacking protection)
+    Header always set X-Frame-Options "DENY"
+    
+    # Enable XSS protection in older browsers
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Prevent MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # Referrer Policy - Controls how much referrer information is shared
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Permissions Policy - Restrict browser features
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+    
+    # Content Security Policy (CSP)
+    # This is a strong policy - adjust based on your needs
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self';"
+    
+    # HSTS - Force HTTPS (uncomment only if using HTTPS)
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</IfModule>
+
+# ============================================
+# GZIP COMPRESSION
+# ============================================
+# Reduce file sizes for faster transfer
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/x-font-ttf font/truetype
+</IfModule>
+
+# ============================================
+# BROWSER CACHING
+# ============================================
+# Tell browsers to cache resources for better performance
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    
+    # CSS and JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    
+    # JSON
+    ExpiresByType application/json "access plus 1 hour"
+    
+    # Fonts
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/x-font-woff "access plus 1 year"
+    
+    # Default cache time for other files
+    ExpiresDefault "access plus 2 days"
+</IfModule>
+
+# ============================================
+# URL REWRITING
+# ============================================
+# Clean URLs and security
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Remove .html extension from URLs (optional)
+    # RewriteCond %{REQUEST_FILENAME} !-f
+    # RewriteCond %{REQUEST_FILENAME} !-d
+    # RewriteRule ^([^\.]+)$ $1.html [NC, L]
+    
+    # Redirect HTTP to HTTPS (uncomment if using HTTPS)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Remove www (uncomment to enforce non-www)
+    # RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+    # RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+</IfModule>
+
+# ============================================
+# BLOCK ACCESS TO SENSITIVE FILES
+# ============================================
+
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block access to config files (allow manifest.json for PWA)
+<FilesMatch "^(?!manifest\.json$).*\.(conf|config|yaml|yml|json|lock)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ============================================
+# PREVENT DIRECTORY LISTING
+# ============================================
+
+Options -Indexes
+
+# ============================================
+# ERROR HANDLING
+# ============================================
+
+# Custom error pages (optional - uncomment if you have error pages)
+# ErrorDocument 404 /404.html
+# ErrorDocument 500 /500.html
+
+# ============================================
+# 301 REDIRECTS - DUPLICATE CONTENT FIX
+# ============================================
+# Redirect /tools/ subdirectory to root .html files to consolidate SEO value
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirect all /tools/[toolname]/ to /[toolname].html
+    RewriteRule ^tools/base64-encoder-decoder/?$ /base64-encoder-decoder.html [R=301,L]
+    RewriteRule ^tools/color-converter/?$ /color-converter.html [R=301,L]
+    RewriteRule ^tools/css-minifier/?$ /css-minifier.html [R=301,L]
+    RewriteRule ^tools/csv-to-json/?$ /csv-to-json.html [R=301,L]
+    RewriteRule ^tools/find-replace/?$ /find-replace.html [R=301,L]
+    RewriteRule ^tools/html-minifier/?$ /html-minifier.html [R=301,L]
+    RewriteRule ^tools/html-to-markdown/?$ /html-to-markdown.html [R=301,L]
+    RewriteRule ^tools/image-compressor/?$ /image-compressor.html [R=301,L]
+    RewriteRule ^tools/image-cropper/?$ /image-cropper.html [R=301,L]
+    RewriteRule ^tools/image-resizer/?$ /image-resizer.html [R=301,L]
+    RewriteRule ^tools/image-rotator/?$ /image-rotator.html [R=301,L]
+    RewriteRule ^tools/jpg-to-png/?$ /jpg-to-png.html [R=301,L]
+    RewriteRule ^tools/jpg-to-webp/?$ /jpg-to-webp.html [R=301,L]
+    RewriteRule ^tools/json-formatter/?$ /json-formatter.html [R=301,L]
+    RewriteRule ^tools/json-to-csv/?$ /json-to-csv.html [R=301,L]
+    RewriteRule ^tools/markdown-to-html/?$ /markdown-to-html.html [R=301,L]
+    RewriteRule ^tools/png-to-jpg/?$ /png-to-jpg.html [R=301,L]
+    RewriteRule ^tools/png-to-webp/?$ /png-to-webp.html [R=301,L]
+    RewriteRule ^tools/qr-code-generator/?$ /qr-code-generator.html [R=301,L]
+    RewriteRule ^tools/svg-to-png/?$ /svg-to-png.html [R=301,L]
+    RewriteRule ^tools/text-diff/?$ /text-diff.html [R=301,L]
+    RewriteRule ^tools/text-formatter/?$ /text-formatter.html [R=301,L]
+    RewriteRule ^tools/text-to-pdf/?$ /text-to-pdf.html [R=301,L]
+    RewriteRule ^tools/url-encoder-decoder/?$ /url-encoder-decoder.html [R=301,L]
+    RewriteRule ^tools/webp-to-jpg/?$ /webp-to-jpg.html [R=301,L]
+    RewriteRule ^tools/webp-to-png/?$ /webp-to-png.html [R=301,L]
+    RewriteRule ^tools/word-counter/?$ /word-counter.html [R=301,L]
+</IfModule>

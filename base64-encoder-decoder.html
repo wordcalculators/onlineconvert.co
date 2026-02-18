@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- META TAGS SECTION -->
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <meta name="google-site-verification" content="wsLXQsarkuwjsb6Oenu1DtbAC6l6qsUKHcC1jm-4bFE" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Base64 Encoder & Decoder - Encode & Decode Text Online</title>
+    <meta name="description" content="Encode and decode Base64 strings online for free. Fast, secure browser-based conversion. No registration required, 100% privacy protected.">
+    <meta name="keywords" content="Base64 encoder, Base64 decoder, encode text, decode text, Base64 converter, online encoder decoder">
+    <meta name="author" content="OnlineConvert">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://onlineconvert.co/base64-encoder-decoder.html">
+    <meta property="og:title" content="Free Base64 Encoder & Decoder - Encode & Decode Text Online">
+    <meta property="og:description" content="Encode and decode Base64 strings online for free. Fast, secure browser-based conversion. No registration required, 100% privacy protected.">
+    <meta property="og:image" content="https://onlineconvert.co/favicon.svg">
+    <meta property="og:url" content="https://onlineconvert.co/base64-encoder-decoder.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Base64 Encoder & Decoder - Encode & Decode Text Online">
+    <meta name="twitter:description" content="Encode and decode Base64 strings online for free. Fast, secure browser-based conversion. No registration required, 100% privacy protected.">
+    <meta name="twitter:image" content="https://onlineconvert.co/favicon.svg">
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Free Base64 Encoder & Decoder",
+        "description": "Encode and decode Base64 strings online for free. Fast, secure browser-based conversion. No registration required.",
+        "url": "https://onlineconvert.co/base64-encoder-decoder.html",
+        "applicationCategory": "TextConverter",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Browser-based processing",
+            "No file upload to servers",
+            "Real-time encoding/decoding",
+            "Copy to clipboard",
+            "Privacy protected"
+        ],
+        "author": {
+            "@type": "Organization",
+            "name": "OnlineConvert"
+        }
+    }
+    </script>
+
+    <!-- FAVICON SECTION -->
+    <!-- Primary Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <!-- Standard Browser Favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <!-- Android / PWA -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+    <link rel="manifest" href="/manifest.json">
+    <!-- Apple Touch Icons (iOS) -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <!-- Microsoft / Windows Tiles -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- STYLESHEETS SECTION -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- BASE64 ENCODER SPECIFIC STYLES -->
+    <style>
+        .encoder-decoder-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .encoder-section,
+        .decoder-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .encoder-section h3,
+        .decoder-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .encoder-textarea,
+        .decoder-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            background: var(--background-alt);
+            color: var(--text-color);
+            resize: vertical;
+            min-height: 150px;
+            transition: border-color 0.3s;
+        }
+
+        .encoder-textarea:focus,
+        .decoder-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--background-alt);
+        }
+
+        .result-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .result-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            background: var(--background-alt);
+            color: var(--text-color);
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .btn-convert,
+        .btn-copy {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-convert {
+            background: var(--primary-color);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-convert:hover {
+            background: var(--primary-color-dark, #0052a3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-copy {
+            background: var(--background-alt);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .btn-copy:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .encoder-decoder-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .encoder-section h3,
+            .decoder-section h3 {
+                font-size: 16px;
+            }
+
+            .encoder-textarea,
+            .decoder-textarea,
+            .result-textarea {
+                min-height: 120px;
+                font-size: 12px;
+            }
+
+            .btn-convert,
+            .btn-copy {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+    <script src="shared/js/navbar-loader.js" defer></script>
+</head>
+<body>
+    <!-- NAVIGATION SECTION -->
+        <nav class="navbar" role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <a href="https://onlineconvert.co/" class="navbar-brand">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-label="OnlineConvert Logo">
+                    <circle cx="16" cy="16" r="14" stroke-width="2"></circle>
+                    <g class="logo-orbit">
+                        <circle class="logo-orbit-dot" cx="16" cy="4" r="2"></circle>
+                    </g>
+                    <path d="M10 16h12M16 10v12" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <span class="brand-name">OnlineConvert</span>
+            </a>
+            <button class="mobile-toggle" aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="nav-menu">
+                <!-- IMAGE TOOLS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Image conversion tools menu">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        Image
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Converters</h4>
+                            <a href="/png-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to JPG format with quality control</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to PNG format with transparency support</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to PNG format</span>
+                                </div>
+                            </a>
+                            <a href="/png-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to JPG format</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/svg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">SVG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert scalable vector graphics to raster images</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Editors</h4>
+                            <a href="/image-compressor.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 8h14M5 8a2 2 0 1 1 0-4h14a2 2 0 1 1 0 4M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Compressor</span>
+                                    <span class="dropdown-link-desc">Reduce image file size without noticeable quality loss</span>
+                                </div>
+                            </a>
+                            <a href="/image-resizer.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Resizer</span>
+                                    <span class="dropdown-link-desc">Resize images to exact dimensions for web, social media, or print</span>
+                                </div>
+                            </a>
+                            <a href="/image-cropper.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14.828 14.828a4 4 0 0 1-5.656 0M9 10h1.586a1 1 0 0 1 .707.293l.707.707A1 1 0 0 0 12.414 11H13m-3 3h1.586a1 1 0 0 1 .707.293l.707.707A1 1 0 0 0 12.414 14H13m0 0v2a2 2 0 0 0 2 2h2M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Cropper</span>
+                                    <span class="dropdown-link-desc">Crop images to specific aspect ratios or custom dimensions</span>
+                                </div>
+                            </a>
+                            <a href="/image-rotator.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Rotator</span>
+                                    <span class="dropdown-link-desc">Rotate and flip images to correct orientation</span>
+                                </div>
+                            </a>
+                                <!-- Background Remover tool intentionally removed per request -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DOCUMENT TOOLS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Document
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Data Converters</h4>
+                            <a href="/markdown-to-html.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Markdown to HTML</span>
+                                    <span class="dropdown-link-desc">Convert Markdown text to clean HTML code</span>
+                                </div>
+                            </a>
+                            <a href="/html-to-markdown.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML to Markdown</span>
+                                    <span class="dropdown-link-desc">Convert HTML code to clean Markdown text</span>
+                                </div>
+                            </a>
+                            <a href="/csv-to-json.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSV to JSON</span>
+                                    <span class="dropdown-link-desc">Convert CSV data to structured JSON format</span>
+                                </div>
+                            </a>
+                            <a href="/json-to-csv.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON to CSV</span>
+                                    <span class="dropdown-link-desc">Convert JSON data to tabular CSV format</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Text Tools</h4>
+                            <a href="/text-to-pdf.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text to PDF</span>
+                                    <span class="dropdown-link-desc">Generate PDF documents from plain text</span>
+                                </div>
+                            </a>
+                            <a href="/text-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Formatter</span>
+                                    <span class="dropdown-link-desc">Format text with case options and styling</span>
+                                </div>
+                            </a>
+                            <a href="/word-counter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Word Counter</span>
+                                    <span class="dropdown-link-desc">Count words, characters, and lines in text</span>
+                                </div>
+                            </a>
+                            <a href="/find-replace.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Find and Replace</span>
+                                    <span class="dropdown-link-desc">Search and replace text with advanced options</span>
+                                </div>
+                            </a>
+                            <a href="/text-diff.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Diff</span>
+                                    <span class="dropdown-link-desc">Compare two texts and highlight differences</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- WEB TOOLS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        Web
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Design Tools</h4>
+                            <a href="/color-converter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 21a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a4 4 0 0 1-4 4zM21 5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v12a4 4 0 0 0 4 4h4a2 2 0 0 0 2-2V5z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Color Converter</span>
+                                    <span class="dropdown-link-desc">Convert between HEX, RGB, HSL, and CMYK color formats</span>
+                                </div>
+                            </a>
+                            <a href="/qr-code-generator.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="16" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="3" y="16" width="5" height="5" rx="1"></rect>
+                                    <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                                    <path d="M21 21v.01"></path>
+                                    <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                                    <path d="M3 12h.01"></path>
+                                    <path d="M12 3h.01"></path>
+                                    <path d="M12 16v.01"></path>
+                                    <path d="M16 12h1"></path>
+                                    <path d="M21 12v.01"></path>
+                                    <path d="M12 21v-1"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">QR Code Generator</span>
+                                    <span class="dropdown-link-desc">Create customizable QR codes for URLs, text, or contact info</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Developer Tools</h4>
+                            <a href="/json-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON Formatter</span>
+                                    <span class="dropdown-link-desc">Format, validate, and beautify JSON data</span>
+                                </div>
+                            </a>
+                            <a href="/html-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML Minifier</span>
+                                    <span class="dropdown-link-desc">Minify HTML code by removing whitespace and comments</span>
+                                </div>
+                            </a>
+                            <a href="/css-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSS Minifier</span>
+                                    <span class="dropdown-link-desc">Minify CSS code for faster webpage loading</span>
+                                </div>
+                            </a>
+                            <a href="/base64-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 9l-6 6 6 6"></path>
+                                    <path d="M20 4v7a4 4 0 0 1-4 4H5"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Base64 Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode Base64 strings for data transmission</span>
+                                </div>
+                            </a>
+                            <a href="/url-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">URL Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode URL components for web development</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CONVERTERS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                        </svg>
+                        All Tools
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Image Converters</h4>
+                            <a href="/png-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to JPG format with quality control</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to PNG format with transparency support</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to PNG format</span>
+                                </div>
+                            </a>
+                            <a href="/png-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to JPG format</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/svg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">SVG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert scalable vector graphics to raster images</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Document Converters</h4>
+                            <a href="/markdown-to-html.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Markdown to HTML Converter</span>
+                                    <span class="dropdown-link-desc">Convert Markdown text to clean HTML code</span>
+                                </div>
+                            </a>
+                            <a href="/html-to-markdown.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML to Markdown Converter</span>
+                                    <span class="dropdown-link-desc">Convert HTML to Markdown for easier editing</span>
+                                </div>
+                            </a>
+                            <a href="/csv-to-json.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSV to JSON Converter</span>
+                                    <span class="dropdown-link-desc">Convert CSV data to JSON format instantly</span>
+                                </div>
+                            </a>
+                            <a href="/json-to-csv.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON to CSV Converter</span>
+                                    <span class="dropdown-link-desc">Convert JSON data to CSV for spreadsheets</span>
+                                </div>
+                            </a>
+                            <a href="/text-to-pdf.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text to PDF</span>
+                                    <span class="dropdown-link-desc">Generate PDF documents from plain text</span>
+                                </div>
+                            </a>
+                            <a href="/text-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Formatter</span>
+                                    <span class="dropdown-link-desc">Format text with case and cleanup tools</span>
+                                </div>
+                            </a>
+                            <a href="/word-counter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Word Counter</span>
+                                    <span class="dropdown-link-desc">Count words, characters, and lines</span>
+                                </div>
+                            </a>
+                            <a href="/find-replace.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Find and Replace</span>
+                                    <span class="dropdown-link-desc">Find and replace text quickly</span>
+                                </div>
+                            </a>
+                            <a href="/text-diff.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Diff</span>
+                                    <span class="dropdown-link-desc">Compare two texts and highlight changes</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Web Tools</h4>
+                            <a href="/css-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSS Minifier & Beautifier</span>
+                                    <span class="dropdown-link-desc">Minify and beautify CSS code for web development</span>
+                                </div>
+                            </a>
+                            <a href="/html-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML Minifier & Beautifier</span>
+                                    <span class="dropdown-link-desc">Minify and beautify HTML code for web development</span>
+                                </div>
+                            </a>
+                            <a href="/json-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON Formatter & Validator</span>
+                                    <span class="dropdown-link-desc">Format, validate, and beautify JSON data</span>
+                                </div>
+                            </a>
+                            <a href="/base64-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 9l-6 6 6 6"></path>
+                                    <path d="M20 4v7a4 4 0 0 1-4 4H5"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Base64 Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode Base64 strings for data transmission</span>
+                                </div>
+                            </a>
+                            <a href="/url-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">URL Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode URL components for web development</span>
+                                </div>
+                            </a>
+                            <a href="/color-converter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 21a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a4 4 0 0 1-4 4zM21 5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v12a4 4 0 0 0 4 4h4a2 2 0 0 0 2-2V5z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Color Converter</span>
+                                    <span class="dropdown-link-desc">Convert between HEX, RGB, HSL, and CMYK color formats</span>
+                                </div>
+                            </a>
+                            <a href="/qr-code-generator.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="16" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="3" y="16" width="5" height="5" rx="1"></rect>
+                                    <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                                    <path d="M21 21v.01"></path>
+                                    <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                                    <path d="M3 12h.01"></path>
+                                    <path d="M12 3h.01"></path>
+                                    <path d="M12 16v.01"></path>
+                                    <path d="M16 12h1"></path>
+                                    <path d="M21 12v.01"></path>
+                                    <path d="M12 21v-1"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">QR Code Generator</span>
+                                    <span class="dropdown-link-desc">Create customizable QR codes for URLs, text, or contact info</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-auth">
+                <a class="btn-login" href="signin.html">Log In</a>
+                <a class="btn-signup" href="signin.html">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Free Base64 Encoder & Decoder</h1>
+            <p class="hero-subtitle">Encode text to Base64 or decode Base64 strings instantly. 100% free, no registration required, works right in your browser.</p>
+            
+            <div class="upload-section">
+                <div class="encoder-decoder-container">
+                    <div class="encoder-section">
+                        <h3>Encode Text to Base64</h3>
+                        <textarea id="encodeInput" class="encoder-textarea" placeholder="Enter text to encode..."></textarea>
+                        <button class="btn-convert" onclick="encodeToBase64()">Encode to Base64</button>
+                        <div class="result-box">
+                            <textarea id="encodeOutput" class="result-textarea" placeholder="Encoded Base64 will appear here..." readonly></textarea>
+                            <button class="btn-copy" onclick="copyToClipboard('encodeOutput')">Copy Result</button>
+                        </div>
+                    </div>
+                    
+                    <div class="decoder-section">
+                        <h3>Decode Base64 to Text</h3>
+                        <textarea id="decodeInput" class="decoder-textarea" placeholder="Enter Base64 string to decode..."></textarea>
+                        <button class="btn-convert" onclick="decodeFromBase64()">Decode from Base64</button>
+                        <div class="result-box">
+                            <textarea id="decodeOutput" class="result-textarea" placeholder="Decoded text will appear here..." readonly></textarea>
+                            <button class="btn-copy" onclick="copyToClipboard('decodeOutput')">Copy Result</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
+                    </svg>
+                    <h3>Real-Time Conversion</h3>
+                    <p>Instant encoding and decoding with no lag. See results as you type.</p>
+                </div>
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <h3>Privacy Protected</h3>
+                    <p>All conversions happen locally in your browser. Your data never leaves your computer.</p>
+                </div>
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 2.2"></path>
+                    </svg>
+                    <h3>Copy to Clipboard</h3>
+                    <p>Easily copy encoded or decoded results with a single click.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How to Use Base64 Encoder & Decoder</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Enter Text or Base64</h3>
+                    <p>Paste your text in the "Encode" section or Base64 string in the "Decode" section.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Click Convert Button</h3>
+                    <p>Click "Encode to Base64" or "Decode from Base64" button to process your input.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Copy & Use</h3>
+                    <p>View the result and copy it to your clipboard with the Copy button.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT BASE64 SECTION -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">What is Base64?</h2>
+
+                    <div class="converter-overview">
+                        <div class="overview-content">
+                            <p><strong>Base64</strong> is a binary-to-text encoding scheme that represents binary data in an ASCII string format. It uses 64 characters (A-Z, a-z, 0-9, +, /) to encode data, making it safe for transmission across text-only channels.</p>
+
+                            <div class="key-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">64</div>
+                                    <div class="stat-label">Character Set</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">33%</div>
+                                    <div class="stat-label">Size Overhead</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">100%</div>
+                                    <div class="stat-label">Browser-Based</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>When to Use Base64 Encoding</h3>
+                    <table class="process-table">
+                        <thead>
+                            <tr>
+                                <th>Use Case</th>
+                                <th>Purpose</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Email Attachments</strong></td>
+                                <td>Encode binary data for email transmission</td>
+                                <td>Images, PDFs in email bodies</td>
+                            </tr>
+                            <tr>
+                                <td><strong>JSON/XML Data</strong></td>
+                                <td>Embed binary content in text-based formats</td>
+                                <td>Inline images in API responses</td>
+                            </tr>
+                            <tr>
+                                <td><strong>URL Parameters</strong></td>
+                                <td>Safe transmission of binary data in URLs</td>
+                                <td>API authentication tokens</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data URIs</strong></td>
+                                <td>Embed images directly in HTML/CSS</td>
+                                <td>Inline SVG or raster images</td>
+                            </tr>
+                            <tr>
+                                <td><strong>API Communication</strong></td>
+                                <td>Transport binary data over HTTP</td>
+                                <td>File uploads and downloads</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Base64 Character Set</h3>
+                    <p>Base64 uses the following 64 characters for encoding:</p>
+                    <table class="features-table">
+                        <thead>
+                            <tr>
+                                <th>Character Range</th>
+                                <th>Value</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>A-Z</strong></td>
+                                <td>0-25</td>
+                                <td>A=0, B=1, Z=25</td>
+                            </tr>
+                            <tr>
+                                <td><strong>a-z</strong></td>
+                                <td>26-51</td>
+                                <td>a=26, b=27, z=51</td>
+                            </tr>
+                            <tr>
+                                <td><strong>0-9</strong></td>
+                                <td>52-61</td>
+                                <td>0=52, 5=57, 9=61</td>
+                            </tr>
+                            <tr>
+                                <td><strong>+/=</strong></td>
+                                <td>62-64 (padding)</td>
+                                <td>+=62, /=63, ==padding</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>How Base64 Encoding Works</h3>
+                    <p>Base64 encoding converts binary data into text using the following steps:</p>
+                    <table class="use-cases-table">
+                        <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Process</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Convert to Binary</strong></td>
+                                <td>Convert each character to 8-bit binary</td>
+                                <td>"A" = 01000001</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Group Bits</strong></td>
+                                <td>Group bits into 6-bit chunks</td>
+                                <td>010000 01xxxx</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Add Padding</strong></td>
+                                <td>Pad with zeros if necessary</td>
+                                <td>010000 010000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Map to Characters</strong></td>
+                                <td>Convert each 6-bit value to Base64 character</td>
+                                <td>QQ==</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Common Use Cases</h3>
+                    <div class="use-cases-grid">
+                        <div class="use-case">
+                            <h4>📧 Email Communication</h4>
+                            <p>MIME encoding for binary attachments in emails</p>
+                        </div>
+                        <div class="use-case">
+                            <h4>🔑 Authentication</h4>
+                            <p>Basic auth credentials in HTTP headers</p>
+                        </div>
+                        <div class="use-case">
+                            <h4>🖼️ Web Images</h4>
+                            <p>Inline images as data URIs in HTML/CSS</p>
+                        </div>
+                        <div class="use-case">
+                            <h4>🔌 API Data</h4>
+                            <p>Binary data in JSON and XML payloads</p>
+                        </div>
+                        <div class="use-case">
+                            <h4>🗄️ Data Storage</h4>
+                            <p>Storing binary data in text databases</p>
+                        </div>
+                        <div class="use-case">
+                            <h4>🔗 URL Parameters</h4>
+                            <p>Safe transmission of binary data in URLs</p>
+                        </div>
+                    </div>
+
+                    <h3>Advantages of Base64</h3>
+                    <table class="format-comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Advantage</th>
+                                <th>Benefit</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Text-Safe</strong></td>
+                                <td>Safe for email and text protocols</td>
+                                <td>Email attachments, plain text transmission</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Universal Support</strong></td>
+                                <td>Works in all programming languages</td>
+                                <td>Cross-platform data exchange</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Human-Readable</strong></td>
+                                <td>Readable ASCII characters</td>
+                                <td>Debugging and inspection</td>
+                            </tr>
+                            <tr>
+                                <td><strong>No Special Characters</strong></td>
+                                <td>Avoids problematic characters</td>
+                                <td>Legacy system compatibility</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reversible</strong></td>
+                                <td>Lossless encoding/decoding</td>
+                                <td>Data integrity preservation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Base64 Variants</h3>
+                    <p>There are several Base64 variants for different purposes:</p>
+                    <div class="supported-formats">
+                        <div class="format-item">
+                            <h4>Standard Base64</h4>
+                            <p>Uses +/ characters, typical usage</p>
+                        </div>
+                        <div class="format-item">
+                            <h4>URL-Safe Base64</h4>
+                            <p>Uses -_ instead of +/, for URLs</p>
+                        </div>
+                        <div class="format-item">
+                            <h4>Base64url</h4>
+                            <p>RFC 4648 variant without padding</p>
+                        </div>
+                        <div class="format-item">
+                            <h4>MIME Base64</h4>
+                            <p>With line wrapping for email</p>
+                        </div>
+                    </div>
+
+                    <h3>Browser Compatibility</h3>
+                    <p>Works in all modern browsers with JavaScript support:</p>
+                    <div class="browser-grid">
+                        <div class="browser-item">
+                            <span class="browser-icon">🌐</span>
+                            <span>Google Chrome (recommended)</span>
+                        </div>
+                        <div class="browser-item">
+                            <span class="browser-icon">🦊</span>
+                            <span>Mozilla Firefox</span>
+                        </div>
+                        <div class="browser-item">
+                            <span class="browser-icon">🔷</span>
+                            <span>Microsoft Edge</span>
+                        </div>
+                        <div class="browser-item">
+                            <span class="browser-icon">🧭</span>
+                            <span>Safari</span>
+                        </div>
+                        <div class="browser-item">
+                            <span class="browser-icon">⭕</span>
+                            <span>Opera</span>
+                        </div>
+                    </div>
+
+                    <h3>Security and Privacy</h3>
+                    <div class="security-highlight">
+                        <p><strong>Your privacy is our priority.</strong> All encoding and decoding happens locally in your browser using JavaScript's built-in atob() and btoa() functions. No data is sent to our servers, and nothing is stored or transmitted.</p>
+                    </div>
+
+                    <h3>Troubleshooting Common Issues</h3>
+                    <div class="troubleshooting-list">
+                        <div class="trouble-item">
+                            <h4>Invalid Base64 String</h4>
+                            <p>Make sure the string contains only valid Base64 characters (A-Z, a-z, 0-9, +, /, =)</p>
+                        </div>
+                        <div class="trouble-item">
+                            <h4>Incorrect Decoding</h4>
+                            <p>Verify the string is properly padded (should be multiple of 4 characters)</p>
+                        </div>
+                        <div class="trouble-item">
+                            <h4>Character Encoding Issues</h4>
+                            <p>Ensure your text uses UTF-8 encoding for proper conversion</p>
+                        </div>
+                    </div>
+
+                    <h3>Alternative Tools</h3>
+                    <p>While our Base64 converter is optimized for simplicity and speed, you might also consider:</p>
+                    <div class="alternative-tools">
+                        <div class="alt-tool">
+                            <h4>URL Encoder & Decoder</h4>
+                            <p>For URL-safe encoding of special characters</p>
+                        </div>
+                        <div class="alt-tool">
+                            <h4>JSON Formatter</h4>
+                            <p>For formatting JSON data with embedded Base64</p>
+                        </div>
+                        <div class="alt-tool">
+                            <h4>Text Formatter</h4>
+                            <p>For text processing and formatting tasks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT TOOL SECTION -->
+    <section class="about-tool">
+        <div class="container">
+            <h2 class="section-title">About the Base64 Encoder &amp; Decoder</h2>
+            <p class="section-description">Convert between binary data and safe, ASCII-friendly text so you can move files, credentials, and payloads through emails, JSON, or logs without corruption.</p>
+            <div class="info-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+                <div class="info-card" style="background: var(--background-alt); padding: 16px; border-radius: 10px;">
+                    <h3>What it does</h3>
+                    <p>Transforms any text or binary content into Base64 for text-only channels and decodes it back with no data loss.</p>
+                </div>
+                <div class="info-card" style="background: var(--background-alt); padding: 16px; border-radius: 10px;">
+                    <h3>Why it matters</h3>
+                    <ul>
+                        <li>Keeps binary data safe in email bodies, JSON, and query strings.</li>
+                        <li>Prevents encoding issues when copying secrets or certificates.</li>
+                        <li>All processing is local, so sensitive content stays private.</li>
+                    </ul>
+                </div>
+                <div class="info-card" style="background: var(--background-alt); padding: 16px; border-radius: 10px;">
+                    <h3>How to use it</h3>
+                    <ol>
+                        <li>Paste or drop your text/Base64 string into the input area.</li>
+                        <li>Choose encode or decode, then let the converter run instantly in the browser.</li>
+                        <li>Copy the clean output or download it for your integration.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELEVANT TOOLS SECTION -->
+    <section class="relevant-tools">
+        <div class="container">
+            <h2 class="section-title">Relevant Tools</h2>
+            <p class="section-subtitle">Quickly jump to related encoding and developer utilities without leaving the page.</p>
+            <div class="relevant-tools-grid">
+                <a class="relevant-tool-card" href="/url-encoder-decoder.html">
+                    <div class="relevant-tool-title">URL Encoder & Decoder</div>
+                    <div class="relevant-tool-desc">Handle URL-safe encoding for links and query strings.</div>
+                </a>
+                <a class="relevant-tool-card" href="/json-formatter.html">
+                    <div class="relevant-tool-title">JSON Formatter</div>
+                    <div class="relevant-tool-desc">Validate and beautify JSON data alongside Base64 content.</div>
+                </a>
+                <a class="relevant-tool-card" href="/csv-to-json.html">
+                    <div class="relevant-tool-title">CSV to JSON</div>
+                    <div class="relevant-tool-desc">Convert CSV files into structured JSON for APIs.</div>
+                </a>
+                <a class="relevant-tool-card" href="/json-to-csv.html">
+                    <div class="relevant-tool-title">JSON to CSV</div>
+                    <div class="relevant-tool-desc">Export JSON back to spreadsheets with headers intact.</div>
+                </a>
+                <a class="relevant-tool-card" href="/text-formatter.html">
+                    <div class="relevant-tool-title">Text Formatter</div>
+                    <div class="relevant-tool-desc">Clean and prepare text before encoding or decoding.</div>
+                </a>
+                <a class="relevant-tool-card" href="/find-replace.html">
+                    <div class="relevant-tool-title">Find and Replace</div>
+                    <div class="relevant-tool-desc">Quickly edit strings before processing them.</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- USAGE RULES SECTION -->
+    <section class="usage-rules">
+        <div class="container">
+            <div class="rules-content">
+                <h2 class="section-title">Usage Rules & Requirements</h2>
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <h3>📝 Input Requirements</h3>
+                        <ul>
+                            <li>Text input: Any characters (UTF-8)</li>
+                            <li>Base64 input: Valid Base64 characters only</li>
+                            <li>No file size limit for text</li>
+                            <li>Maximum practical size: Browser memory</li>
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <h3>🌐 Browser Compatibility</h3>
+                        <ul>
+                            <li>Modern browsers with JavaScript support</li>
+                            <li>Chrome 4+, Firefox 1+, Safari 3+</li>
+                            <li>JavaScript must be enabled</li>
+                            <li>Works on desktop and mobile</li>
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <h3>🔒 Privacy & Security</h3>
+                        <ul>
+                            <li>All processing happens locally</li>
+                            <li>No data uploaded to servers</li>
+                            <li>No data stored or transmitted</li>
+                            <li>100% browser-based conversion</li>
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <h3>⚡ Performance Guidelines</h3>
+                        <ul>
+                            <li>Instant processing for typical text</li>
+                            <li>Real-time conversion as you type</li>
+                            <li>Copy to clipboard one click</li>
+                            <li>No external dependencies</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rules-notice">
+                    <p><strong>Important:</strong> This tool is provided as-is for personal and commercial use. Base64 encoding is NOT encryption and should not be used for security purposes. For sensitive data, use proper encryption methods.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+                <!-- FOOTER SECTION -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/png-to-jpg.html">Image Converters</a></li>
+                        <li><a href="/markdown-to-html.html">Document Tools</a></li>
+                        <li><a href="/color-converter.html">Web Utilities</a></li>
+                        <li><a href="/qr-code-generator.html">QR Code Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="api-documentation.html">API Documentation</a></li>
+                        <li><a href="system-status.html">System Status</a></li>
+                        <li><a href="security.html">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <a href="https://onlineconvert.co/" class="footer-logo">
+                    <svg class="logo-icon-footer" viewBox="0 0 32 32" fill="none" stroke="currentColor">
+                        <circle cx="16" cy="16" r="14" stroke-width="2"></circle>
+                        <path d="M10 16h12M16 10v12" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                    <span>OnlineConvert</span>
+                </a>
+                <p class="copyright">© 2026 OnlineConvert.co All rights reserved.</p>
+                <div class="language-selector">
+                    <span>English</span>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M7 10l5 5 5-5z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Auto-update current year in footer -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const yearElement = document.getElementById('current-year');
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+    });
+    </script>
+    <script>
+// Base64 Encoder & Decoder Script
+document.addEventListener('DOMContentLoaded', function() {
+    const encodeInput = document.getElementById('encodeInput');
+    const encodeOutput = document.getElementById('encodeOutput');
+    const decodeInput = document.getElementById('decodeInput');
+    const decodeOutput = document.getElementById('decodeOutput');
+    
+    // Real-time encoding
+    encodeInput.addEventListener('input', function() {
+        if (this.value.trim() === '') {
+            encodeOutput.value = '';
+        } else {
+            try {
+                encodeOutput.value = btoa(unescape(encodeURIComponent(this.value)));
+            } catch (e) {
+                encodeOutput.value = 'Error encoding text';
+            }
+        }
+    });
+
+    // Real-time decoding
+    decodeInput.addEventListener('input', function() {
+        if (this.value.trim() === '') {
+            decodeOutput.value = '';
+        } else {
+            try {
+                decodeOutput.value = decodeURIComponent(escape(atob(this.value)));
+            } catch (e) {
+                decodeOutput.value = 'Error decoding Base64';
+            }
+        }
+    });
+
+    // Navigation setup (from script.js)
+    setupNavigation();
+    setupSearch();
+
+    function setupNavigation() {
+        // Navigation now uses pure CSS hover for dropdown functionality
+        // No JavaScript event listeners needed for desktop hover behavior
+        // This ensures dropdowns open/close smoothly on hover without any JS interference
+    }
+
+    // SEARCH FUNCTIONALITY - DISABLED
+    /*
+    function setupSearch() {
+        const searchInput = document.querySelector('.search-input');
+        const searchContainer = document.querySelector('.search-container');
+        
+        if (searchInput) {
+            searchInput.addEventListener('focus', function() {
+                searchContainer.classList.add('active');
+            });
+        }
+    }
+    */
+});
+
+// Main conversion functions
+function encodeToBase64() {
+    const input = document.getElementById('encodeInput').value;
+    const output = document.getElementById('encodeOutput');
+    
+    if (input.trim() === '') {
+        showNotification('Please enter text to encode', 'error');
+        return;
+    }
+    
+    try {
+        output.value = btoa(unescape(encodeURIComponent(input)));
+        showNotification('Text encoded to Base64 successfully', 'success');
+    } catch (e) {
+        showNotification('Error encoding text', 'error');
+    }
+}
+
+function decodeFromBase64() {
+    const input = document.getElementById('decodeInput').value;
+    const output = document.getElementById('decodeOutput');
+    
+    if (input.trim() === '') {
+        showNotification('Please enter Base64 string to decode', 'error');
+        return;
+    }
+    
+    try {
+        output.value = decodeURIComponent(escape(atob(input)));
+        showNotification('Base64 decoded to text successfully', 'success');
+    } catch (e) {
+        showNotification('Invalid Base64 string', 'error');
+    }
+}
+
+function copyToClipboard(elementId) {
+    const element = document.getElementById(elementId);
+    
+    if (element.value.trim() === '') {
+        showNotification('Nothing to copy', 'error');
+        return;
+    }
+    
+    navigator.clipboard.writeText(element.value).then(() => {
+        showNotification('Copied to clipboard', 'success');
+    }).catch(() => {
+        // Fallback for older browsers
+        element.select();
+        document.execCommand('copy');
+        showNotification('Copied to clipboard', 'success');
+    });
+}
+
+function showNotification(message, type = 'info') {
+    const existingNotification = document.querySelector('.notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    const textSpan = document.createElement('span');
+    textSpan.textContent = message;
+    textSpan.style.flex = '1';
+    textSpan.style.lineHeight = '1.5';
+    notification.appendChild(textSpan);
+    document.body.appendChild(notification);
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+            notification.remove();
+        }, 300);
+    }, 4000);
+}
+    </script>
+    <script src="tools-database.js"></script>
+    <script src="search-bootstrap.js" defer></script>
+    
+        <script src="/scroll-to-top.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

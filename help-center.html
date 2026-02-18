@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Primary Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <!-- Standard Browser Favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <!-- Android / PWA -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+    <link rel="manifest" href="/manifest.json">
+    <!-- Apple Touch Icons (iOS) -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <!-- Microsoft / Windows Tiles -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#ffffff">
+    <meta name="google-site-verification" content="wsLXQsarkuwjsb6Oenu1DtbAC6l6qsUKHcC1jm-4bFE" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - OnlineConvert</title>
+    <meta name="description" content="Find answers to common questions about OnlineConvert's file conversion tools, troubleshooting tips, and usage guides.">
+    <meta name="keywords" content="help center, faq, troubleshooting, online converter help, guides">
+    <meta name="author" content="OnlineConvert">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://onlineconvert.co/help-center.html">
+    <meta property="og:title" content="Help Center - OnlineConvert">
+    <meta property="og:description" content="Find answers to common questions about OnlineConvert's file conversion tools, troubleshooting tips, and usage guides.">
+    <meta property="og:image" content="https://onlineconvert.co/favicon.svg">
+    <meta property="og:url" content="https://onlineconvert.co/help-center.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Help Center - OnlineConvert">
+    <meta name="twitter:description" content="Find answers to common questions about OnlineConvert's file conversion tools.">
+    <meta name="twitter:image" content="https://onlineconvert.co/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+        .faq-section {
+            margin-bottom: 3rem;
+        }
+        .faq-category {
+            margin-bottom: 2.5rem;
+        }
+        .category-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .category-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--primary-color);
+        }
+        .faq-item {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .faq-question:hover {
+            background: var(--bg-hover);
+        }
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 400;
+            transition: transform 0.3s;
+        }
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-answer.active {
+            max-height: 500px;
+        }
+        .faq-answer-content {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .faq-answer-content ul {
+            margin: 0.5rem 0 0 1.5rem;
+        }
+        .faq-answer-content li {
+            margin: 0.5rem 0;
+        }
+        .contact-cta {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+        .contact-cta h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        .contact-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+        .contact-btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary-color);
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .contact-btn:hover {
+            transform: translateY(-2px);
+        }
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .hero-section h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero-section p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .quick-search {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 3rem;
+        }
+        .quick-search h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .quick-link {
+            padding: 1rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .quick-link:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+    </style>
+    <meta property="og:title" content="Help Center - OnlineConvert">
+    <meta property="og:description" content="Find answers to common questions about OnlineConvert's file conversion tools, troubleshooting tips, and usage guides.">
+    <meta property="og:image" content="https://onlineconvert.co/favicon.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="shared/js/navbar-loader.js" defer></script>
+</head>
+<body>
+    <!-- NAVIGATION SECTION -->
+        <nav class="navbar" role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <a href="https://onlineconvert.co/" class="navbar-brand">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-label="OnlineConvert Logo">
+                    <circle cx="16" cy="16" r="14" stroke-width="2"></circle>
+                    <g class="logo-orbit">
+                        <circle class="logo-orbit-dot" cx="16" cy="4" r="2"></circle>
+                    </g>
+                    <path d="M10 16h12M16 10v12" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <span class="brand-name">OnlineConvert</span>
+            </a>
+            <button class="mobile-toggle" aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="nav-menu">
+                <!-- IMAGE TOOLS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Image conversion tools menu">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        Image
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Converters</h4>
+                            <a href="/png-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to JPG format with quality control</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to PNG format with transparency support</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to PNG format</span>
+                                </div>
+                            </a>
+                            <a href="/png-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to JPG format</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/svg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">SVG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert scalable vector graphics to raster images</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Editors</h4>
+                            <a href="/image-compressor.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 8h14M5 8a2 2 0 1 1 0-4h14a2 2 0 1 1 0 4M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Compressor</span>
+                                    <span class="dropdown-link-desc">Reduce image file size without noticeable quality loss</span>
+                                </div>
+                            </a>
+                            <a href="/image-resizer.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Resizer</span>
+                                    <span class="dropdown-link-desc">Resize images to exact dimensions for web, social media, or print</span>
+                                </div>
+                            </a>
+                            <a href="/image-cropper.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14.828 14.828a4 4 0 0 1-5.656 0M9 10h1.586a1 1 0 0 1 .707.293l.707.707A1 1 0 0 0 12.414 11H13m-3 3h1.586a1 1 0 0 1 .707.293l.707.707A1 1 0 0 0 12.414 14H13m0 0v2a2 2 0 0 0 2 2h2M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Cropper</span>
+                                    <span class="dropdown-link-desc">Crop images to specific aspect ratios or custom dimensions</span>
+                                </div>
+                            </a>
+                            <a href="/image-rotator.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Image Rotator</span>
+                                    <span class="dropdown-link-desc">Rotate and flip images to correct orientation</span>
+                                </div>
+                            </a>
+                                <!-- Background Remover tool intentionally removed per request -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DOCUMENT TOOLS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Document
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Data Converters</h4>
+                            <a href="/markdown-to-html.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Markdown to HTML</span>
+                                    <span class="dropdown-link-desc">Convert Markdown text to clean HTML code</span>
+                                </div>
+                            </a>
+                            <a href="/html-to-markdown.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML to Markdown</span>
+                                    <span class="dropdown-link-desc">Convert HTML code to clean Markdown text</span>
+                                </div>
+                            </a>
+                            <a href="/csv-to-json.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSV to JSON</span>
+                                    <span class="dropdown-link-desc">Convert CSV data to structured JSON format</span>
+                                </div>
+                            </a>
+                            <a href="/json-to-csv.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON to CSV</span>
+                                    <span class="dropdown-link-desc">Convert JSON data to tabular CSV format</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Text Tools</h4>
+                            <a href="/text-to-pdf.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text to PDF</span>
+                                    <span class="dropdown-link-desc">Generate PDF documents from plain text</span>
+                                </div>
+                            </a>
+                            <a href="/text-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Formatter</span>
+                                    <span class="dropdown-link-desc">Format text with case options and styling</span>
+                                </div>
+                            </a>
+                            <a href="/word-counter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Word Counter</span>
+                                    <span class="dropdown-link-desc">Count words, characters, and lines in text</span>
+                                </div>
+                            </a>
+                            <a href="/find-replace.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Find and Replace</span>
+                                    <span class="dropdown-link-desc">Search and replace text with advanced options</span>
+                                </div>
+                            </a>
+                            <a href="/text-diff.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Diff</span>
+                                    <span class="dropdown-link-desc">Compare two texts and highlight differences</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- WEB TOOLS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        Web
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Design Tools</h4>
+                            <a href="/color-converter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 21a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a4 4 0 0 1-4 4zM21 5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v12a4 4 0 0 0 4 4h4a2 2 0 0 0 2-2V5z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Color Converter</span>
+                                    <span class="dropdown-link-desc">Convert between HEX, RGB, HSL, and CMYK color formats</span>
+                                </div>
+                            </a>
+                            <a href="/qr-code-generator.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="16" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="3" y="16" width="5" height="5" rx="1"></rect>
+                                    <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                                    <path d="M21 21v.01"></path>
+                                    <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                                    <path d="M3 12h.01"></path>
+                                    <path d="M12 3h.01"></path>
+                                    <path d="M12 16v.01"></path>
+                                    <path d="M16 12h1"></path>
+                                    <path d="M21 12v.01"></path>
+                                    <path d="M12 21v-1"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">QR Code Generator</span>
+                                    <span class="dropdown-link-desc">Create customizable QR codes for URLs, text, or contact info</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Developer Tools</h4>
+                            <a href="/json-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON Formatter</span>
+                                    <span class="dropdown-link-desc">Format, validate, and beautify JSON data</span>
+                                </div>
+                            </a>
+                            <a href="/html-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML Minifier</span>
+                                    <span class="dropdown-link-desc">Minify HTML code by removing whitespace and comments</span>
+                                </div>
+                            </a>
+                            <a href="/css-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSS Minifier</span>
+                                    <span class="dropdown-link-desc">Minify CSS code for faster webpage loading</span>
+                                </div>
+                            </a>
+                            <a href="/base64-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 9l-6 6 6 6"></path>
+                                    <path d="M20 4v7a4 4 0 0 1-4 4H5"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Base64 Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode Base64 strings for data transmission</span>
+                                </div>
+                            </a>
+                            <a href="/url-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">URL Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode URL components for web development</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CONVERTERS DROPDOWN -->
+                <div class="nav-item dropdown">
+                    <button class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                        </svg>
+                        All Tools
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-section">
+                            <h4>Image Converters</h4>
+                            <a href="/png-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to JPG format with quality control</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to PNG format with transparency support</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to PNG format</span>
+                                </div>
+                            </a>
+                            <a href="/png-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">PNG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert PNG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/webp-to-jpg.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">WebP to JPG Converter</span>
+                                    <span class="dropdown-link-desc">Convert WebP images to JPG format</span>
+                                </div>
+                            </a>
+                            <a href="/jpg-to-webp.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JPG to WebP Converter</span>
+                                    <span class="dropdown-link-desc">Convert JPG images to WebP format</span>
+                                </div>
+                            </a>
+                            <a href="/svg-to-png.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">SVG to PNG Converter</span>
+                                    <span class="dropdown-link-desc">Convert scalable vector graphics to raster images</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Document Converters</h4>
+                            <a href="/markdown-to-html.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Markdown to HTML Converter</span>
+                                    <span class="dropdown-link-desc">Convert Markdown text to clean HTML code</span>
+                                </div>
+                            </a>
+                            <a href="/html-to-markdown.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML to Markdown Converter</span>
+                                    <span class="dropdown-link-desc">Convert HTML to Markdown for easier editing</span>
+                                </div>
+                            </a>
+                            <a href="/csv-to-json.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSV to JSON Converter</span>
+                                    <span class="dropdown-link-desc">Convert CSV data to JSON format instantly</span>
+                                </div>
+                            </a>
+                            <a href="/json-to-csv.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON to CSV Converter</span>
+                                    <span class="dropdown-link-desc">Convert JSON data to CSV for spreadsheets</span>
+                                </div>
+                            </a>
+                            <a href="/text-to-pdf.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text to PDF</span>
+                                    <span class="dropdown-link-desc">Generate PDF documents from plain text</span>
+                                </div>
+                            </a>
+                            <a href="/text-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Formatter</span>
+                                    <span class="dropdown-link-desc">Format text with case and cleanup tools</span>
+                                </div>
+                            </a>
+                            <a href="/word-counter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Word Counter</span>
+                                    <span class="dropdown-link-desc">Count words, characters, and lines</span>
+                                </div>
+                            </a>
+                            <a href="/find-replace.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Find and Replace</span>
+                                    <span class="dropdown-link-desc">Find and replace text quickly</span>
+                                </div>
+                            </a>
+                            <a href="/text-diff.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Text Diff</span>
+                                    <span class="dropdown-link-desc">Compare two texts and highlight changes</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>Web Tools</h4>
+                            <a href="/css-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">CSS Minifier & Beautifier</span>
+                                    <span class="dropdown-link-desc">Minify and beautify CSS code for web development</span>
+                                </div>
+                            </a>
+                            <a href="/html-minifier.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">HTML Minifier & Beautifier</span>
+                                    <span class="dropdown-link-desc">Minify and beautify HTML code for web development</span>
+                                </div>
+                            </a>
+                            <a href="/json-formatter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">JSON Formatter & Validator</span>
+                                    <span class="dropdown-link-desc">Format, validate, and beautify JSON data</span>
+                                </div>
+                            </a>
+                            <a href="/base64-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 9l-6 6 6 6"></path>
+                                    <path d="M20 4v7a4 4 0 0 1-4 4H5"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Base64 Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode Base64 strings for data transmission</span>
+                                </div>
+                            </a>
+                            <a href="/url-encoder-decoder.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">URL Encoder & Decoder</span>
+                                    <span class="dropdown-link-desc">Encode and decode URL components for web development</span>
+                                </div>
+                            </a>
+                            <a href="/color-converter.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 21a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a4 4 0 0 1-4 4zM21 5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v12a4 4 0 0 0 4 4h4a2 2 0 0 0 2-2V5z"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">Color Converter</span>
+                                    <span class="dropdown-link-desc">Convert between HEX, RGB, HSL, and CMYK color formats</span>
+                                </div>
+                            </a>
+                            <a href="/qr-code-generator.html" class="dropdown-link">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="16" y="3" width="5" height="5" rx="1"></rect>
+                                    <rect x="3" y="16" width="5" height="5" rx="1"></rect>
+                                    <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                                    <path d="M21 21v.01"></path>
+                                    <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                                    <path d="M3 12h.01"></path>
+                                    <path d="M12 3h.01"></path>
+                                    <path d="M12 16v.01"></path>
+                                    <path d="M16 12h1"></path>
+                                    <path d="M21 12v.01"></path>
+                                    <path d="M12 21v-1"></path>
+                                </svg>
+                                <div class="dropdown-link-content">
+                                    <span class="dropdown-link-title">QR Code Generator</span>
+                                    <span class="dropdown-link-desc">Create customizable QR codes for URLs, text, or contact info</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-auth">
+                <a class="btn-login" href="signin.html">Log In</a>
+                <a class="btn-signup" href="signin.html">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT SECTION -->
+    <div class="page-content">
+        <!-- HERO SECTION -->
+        <div class="hero-section">
+            <h2>Welcome to Our Help Center</h2>
+            <p>Find answers to common questions, troubleshooting tips, and complete usage guides for all OnlineConvert tools</p>
+        </div>
+
+        <!-- QUICK LINKS SECTION -->
+        <div class="quick-search">
+            <h3>Quick Navigation</h3>
+            <div class="quick-links">
+                <div class="quick-link" onclick="document.querySelector('.getting-started').scrollIntoView({behavior: 'smooth'})">Getting Started</div>
+                <div class="quick-link" onclick="document.querySelector('.image-format').scrollIntoView({behavior: 'smooth'})">Image Conversion</div>
+                <div class="quick-link" onclick="document.querySelector('.data-format').scrollIntoView({behavior: 'smooth'})">Data Formats</div>
+                <div class="quick-link" onclick="document.querySelector('.troubleshooting').scrollIntoView({behavior: 'smooth'})">Troubleshooting</div>
+            </div>
+        </div>
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <h1 class="page-title">Help Center</h1>
+            <p class="page-subtitle">Complete guidance on file conversion, format compatibility, and optimization techniques</p>
+        </div>
+
+        <!-- FAQ SECTIONS -->
+        <div class="faq-section">
+            <!-- GETTING STARTED CATEGORY -->
+            <div class="faq-category getting-started">
+                <h2 class="category-title">
+                    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    Getting Started
+                </h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do I get started with OnlineConvert?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Getting started with OnlineConvert is simple and requires no registration. Simply visit our website, select the tool you need, and start converting your files. Each tool comes with an intuitive interface designed for ease of use. All processing happens securely in your browser—no downloads, no installations, and your data never leaves your device.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Do I need to create an account?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>No account is required to use OnlineConvert. All tools are completely free and accessible without registration. Simply visit the website and start converting immediately. This approach ensures your privacy and saves you time by eliminating unnecessary setup steps.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What file formats are supported?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>OnlineConvert supports a comprehensive range of file formats including:</p>
+                            <ul>
+                                <li>Images: PNG, JPG, JPEG, WebP, SVG, BMP, GIF</li>
+                                <li>Documents: PDF, CSV, JSON, Markdown, HTML</li>
+                                <li>Data formats: JSON, CSV, and various text encoding standards</li>
+                            </ul>
+                            <p>Each tool is optimized for its specific format combinations, ensuring fast and accurate conversions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Is my data private and secure?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Yes, privacy is our top priority. All file processing happens entirely in your browser using your device's resources. We do not upload, store, or transmit your files to any server. This means your sensitive documents, personal images, and confidential data remain completely secure on your computer. This is why OnlineConvert is trusted by individuals and enterprises alike.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IMAGE FORMAT CONVERSION CATEGORY -->
+            <div class="faq-category image-format">
+                <h2 class="category-title">
+                    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    Image Format Conversion
+                </h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do I convert images from PNG to JPG?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Converting PNG to JPG is straightforward. Navigate to the PNG to JPG converter, click the upload area or select files, choose your desired quality settings, and click "Convert Now." JPG format is ideal for photographs and images with many colors, as it provides excellent compression while maintaining quality. The quality slider lets you balance file size with visual fidelity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What is the difference between PNG and WebP formats?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>PNG and WebP are both lossless formats that preserve image quality, but they differ in compression and browser support. PNG is universally supported and ideal for graphics requiring transparency. WebP offers superior compression, reducing file sizes by 25-35% compared to PNG while maintaining the same quality. WebP is best for modern web applications where bandwidth optimization matters. OnlineConvert makes it easy to convert between these formats based on your needs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can I batch convert multiple images at once?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Yes! OnlineConvert supports batch processing for most image converters. Simply select multiple files when uploading, and the tool will convert them all with the same settings. This saves significant time when working with large collections of images. After conversion, you can download all files at once using the "Download All" button.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DATA FORMAT TRANSFORMATION CATEGORY -->
+            <div class="faq-category data-format">
+                <h2 class="category-title">
+                    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    Data Format Transformation
+                </h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do I convert CSV data to JSON format?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Converting CSV to JSON is essential for modern data applications. Open the CSV to JSON converter, upload your CSV file, and the tool will automatically transform it into properly structured JSON. The first row of your CSV is treated as column headers, which become keys in the JSON output. This conversion is perfect for importing data into web applications, APIs, and databases that expect JSON format.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What happens if my CSV file has special characters or Unicode?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>OnlineConvert handles special characters and Unicode perfectly. Our converter supports UTF-8 encoding, which means your data with accents, emoji, non-Latin scripts, and other special characters will be preserved correctly during conversion. Simply upload your file as-is, and the tool will handle the character encoding automatically.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can I convert JSON back to CSV?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Absolutely! The JSON to CSV converter works seamlessly in reverse. Upload your JSON file, and it will be transformed into a properly formatted CSV file with headers extracted from the JSON keys. This is particularly useful when you need to import JSON data into spreadsheet applications or databases that expect CSV format. The conversion handles nested JSON structures intelligently.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TROUBLESHOOTING CATEGORY -->
+            <div class="faq-category troubleshooting">
+                <h2 class="category-title">
+                    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 8v4M12 16h.01"></path>
+                    </svg>
+                    Troubleshooting & Solutions
+                </h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">Why is my file not converting?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>If your file isn't converting, check the following:</p>
+                            <ul>
+                                <li>Ensure you've selected a file before clicking "Convert Now"</li>
+                                <li>Verify the file format matches the converter (e.g., PNG for PNG to JPG)</li>
+                                <li>Check that your file isn't corrupted by opening it in another application</li>
+                                <li>Clear your browser cache and try again</li>
+                                <li>Ensure you have sufficient disk space available</li>
+                                <li>Try a different browser if the problem persists</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What should I do if the conversion fails?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>If a conversion fails, try these troubleshooting steps: First, verify your file format is correct and not corrupted. Try uploading a smaller test file to determine if the issue is file-specific. Clear your browser's cache and cookies, then try again. Update to the latest version of your web browser, as older versions may have compatibility issues. If the problem continues, contact our support team with details about the error you're experiencing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Why is my converted file larger than the original?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>This can happen when converting between certain formats. For example, converting JPG (compressed) to PNG (lossless) may result in a larger file because PNG includes more image data. If file size is a concern, use the quality slider when converting to lossy formats like JPG, or consider using the Image Compressor tool to optimize your files further. For web use, WebP format offers the best compression ratio.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can OnlineConvert work offline?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>OnlineConvert is primarily a browser-based service requiring internet connectivity for initial access. However, once loaded, most conversions happen locally in your browser, using your device's processing power. We're continuously working on enhanced offline capabilities. For the best experience, ensure you have a stable internet connection when accessing and loading our tools.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT CTA SECTION -->
+        <div class="contact-cta">
+            <h2>Still Looking for Answers?</h2>
+            <p>Can't find what you're looking for? Our support team is here to help.</p>
+            <a href="contact-us.html" class="contact-btn">Contact Support</a>
+        </div>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/png-to-jpg.html">Image Converters</a></li>
+                        <li><a href="/markdown-to-html.html">Document Tools</a></li>
+                        <li><a href="/json-formatter.html">Web Utilities</a></li>
+                        <li><a href="/qr-code-generator.html">QR Code Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="api-documentation.html">API Documentation</a></li>
+                        <li><a href="system-status.html">System Status</a></li>
+                        <li><a href="security.html">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <a href="https://onlineconvert.co/" class="footer-logo">
+                    <svg class="logo-icon-footer" viewBox="0 0 32 32" fill="none" stroke="currentColor">
+                        <circle cx="16" cy="16" r="14" stroke-width="2"></circle>
+                        <path d="M10 16h12M16 10v12" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                    <span>OnlineConvert</span>
+                </a>
+                <p class="copyright">© 2026 OnlineConvert.co All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // FAQ Accordion Functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isActive = question.classList.contains('active');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-question.active').forEach(q => {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                });
+                
+                // Toggle current FAQ
+                if (!isActive) {
+                    question.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+    </script>
+    
+        <script src="/scroll-to-top.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
